@@ -13,3 +13,15 @@ The college student interview includes a playable video. Other photos, videos, a
 Text is based on Synthetic Learning (1).md. No invented interview quotations or company slogans. Course credit is in the footer. The company, technology, and research are imaginary, set in 2045.
 
 The website folder includes editable index.html, style.css, and app.js. Upload these three files and the website/interviews folder together to a static host. When opening Cognova.html, keep both the website folder and the interviews folder alongside it. Cognova.html loads the shared JavaScript and CSS from website; it is not a self-contained file.
+
+GITHUB PAGES DEPLOYMENT
+
+Run in Terminal:
+  bash scripts/deploy_to_github_pages.sh
+
+This uploads the folder, configures GitHub Pages to use GitHub Actions, and starts deployment. Sign in if prompted. If GitHub rejects workflow changes due to token scope, run gh auth refresh -h github.com -s workflow and rerun the script.
+
+The deploy-pages.yml workflow deploys pushes to the default branch. It downloads the published MP4 from Git LFS and publishes website/index.html, style.css, app.js, and the video. Original MOV files and duplicate root-level videos are excluded from the deployed site.
+
+Deployment progress: https://github.com/afamousturtle/synthetic-learning/actions
+Website after successful deployment: https://afamousturtle.github.io/synthetic-learning/

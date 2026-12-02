@@ -2,7 +2,6 @@
 # Run in Terminal to upload through the Mac's normal network and Git permissions.
 set -euo pipefail
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
-repository_url='https://github.com/afamousturtle/synthetic-learning.git'
 
 if ! command -v gh >/dev/null 2>&1 || ! git lfs version >/dev/null 2>&1; then
   if ! command -v brew >/dev/null 2>&1; then
@@ -13,7 +12,7 @@ if ! command -v gh >/dev/null 2>&1 || ! git lfs version >/dev/null 2>&1; then
   git lfs version >/dev/null 2>&1 || brew install git-lfs
 fi
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then
-  gh auth login --hostname github.com --git-protocol https --web
+  gh auth login --hostname github.com --git-protocol https --web --scopes workflow
 fi
 # Use a fresh checkout to preserve any commits already in the GitHub repository.
 upload_dir="$(mktemp -d /private/tmp/synthetic-learning-upload.XXXXXX)"
