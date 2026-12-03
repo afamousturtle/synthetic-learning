@@ -25,6 +25,46 @@ const tone = t => `<span class="tone tone-${t}">${TONES[t]}</span>`;
 
 /* Generated editorial illustrations, seeded by story id. */
 function seed(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+const photoCaptions = {
+  "first-studio": "Visitors see the Sync scanner at the opening of Cognova’s first Studio in Singapore.",
+  "mirror-hardware": "A Mirror bay in Cognova Core. The hardware remains in place when a customer’s wiring map is erased.",
+  "marketplace-screen": "The Marketplace in Cognova Learn. Cognova reviews third-party SkillPacks before listing them.",
+  "cert-python": "Sample Cognova Certified credential from Learn. Maya Tan’s Python Programming certificate records the skill, benchmark score and certificate ID.",
+  "cert-mandarin": "Sample language credential from Cognova Learn. Maya Tan’s Mandarin certificate was issued on 6 February 2045.",
+  "cert-digital": "Sample Foundation Catalog credential from Cognova Learn. Maya Tan’s Digital Skills certificate shows what a learner receives after passing the test.",
+  "march-of-hours": "A cellist plays beside a “Cello, 9,000 hours” placard outside the Singapore Studio.",
+  "enterprise-onboarding": "At Kestrel Logic, a new analyst explains why a customer ticket merits a second look.",
+  "access-year-one": "Wei Chen, Samuel Adeyemi and Arjun Rao with community partners at the first anniversary of the Access Initiative.",
+  "access-consultation": "An applicant asks about a vocational option in the Foundation Catalog.",
+  "career-changers": "A former assembly worker points out the staff entrance at his old plant.",
+  "career-analyst": "Now a data analyst, the former line worker reviews a discrepancy in freight arrivals with a colleague.",
+  "career-retention": "Another worker reads the retention clause attached to employer-funded retraining.",
+  "instant-orchestra": "The string section follows the conductor during the Instant Orchestra concert.",
+  "credential-inflation": "An online listing for a junior role in Rotterdam now asks for two certified languages. Its 2043 posting asked for one.",
+  "machine-taught": "A Spanish teacher and two learners discuss an expression after class.",
+  "language-before-landing": "A nurse arriving from Manila speaks Portuguese with a border officer in Lisbon.",
+  "tabula": "Mara Velasco watches gallery footage of the month she can no longer remember.",
+  "tracer-retention": "Researchers discuss tracer retention in a cohort of 143 frequent users.",
+  "rao-profile": "Arjun Rao reflects on being the first in his family to attend university.",
+  "mirror-debate": "Helena Voss listens to a question during a discussion of Mirror ethics.",
+  "marketplace-opens": "Independent developers discuss who should review third-party SkillPacks.",
+  "first-human-trial": "A volunteer speaks with an examiner during a language assessment after sleep consolidation."
+};
+const photosAfterParagraph = {
+  'career-changers': {4: 'career-analyst', 5: 'career-retention'},
+  'access-year-one': {2: 'access-consultation', 6: 'cert-digital'},
+  'credential-inflation': {2: 'cert-mandarin'},
+  'enterprise-onboarding': {2: 'cert-python'},
+  'mirror-debate': {2: 'mirror-hardware'},
+  'marketplace-opens': {2: 'marketplace-screen'}
+};
+function storyPhoto(id, small = false) {
+  const suffix = small ? '-small' : '';
+  return `<img class="art story-photo" src="media/editorial/${id}${suffix}.webp" alt="${small ? '' : esc(photoCaptions[id])}" decoding="async">`;
+}
+function captionedPhoto(id) {
+  return storyPhoto(id) + `<figcaption class="press-caption">${esc(photoCaptions[id])}</figcaption>`;
+}
 function art(story) {
   const r = seed(story.id), [bg, ink] = PALETTE[story.section], kind = Math.floor(r() * 4);
   let g = '';
@@ -45,9 +85,29 @@ function art(story) {
 
 function card(s, size = 'row') {
   const meta = `<p class="meta">${outlet(s.outlet)}<span>${esc(s.section)}</span><span>${when(s.date)}</span></p>`;
-  if (size === 'lead') return `<a class="lead-main" href="#/story/${s.id}"><figure>${art(s)}</figure>${meta}<h2>${esc(s.headline)}</h2><p class="dek">${esc(s.dek)}</p><p class="by">By ${esc(s.author)} ${tone(s.tone)}</p></a>`;
+  if (size === 'lead') return `<a class="lead-main" href="#/story/${s.id}"><figure>${photoCaptions[s.id] ? storyPhoto(s.id, size !== 'lead') : art(s)}</figure>${meta}<h2>${esc(s.headline)}</h2><p class="dek">${esc(s.dek)}</p><p class="by">By ${esc(s.author)} ${tone(s.tone)}</p></a>`;
   if (size === 'side') return `<a class="side-card" href="#/story/${s.id}">${meta}<h3>${esc(s.headline)}</h3>${tone(s.tone)}</a>`;
-  return `<li><a class="row" href="#/story/${s.id}"><figure>${art(s)}</figure><div>${meta}<h3>${esc(s.headline)}</h3><p class="dek">${esc(s.dek)}</p>${tone(s.tone)}</div></a></li>`;
+  return `<li><a class="row" href="#/story/${s.id}"><figure>${photoCaptions[s.id] ? storyPhoto(s.id, size !== 'lead') : art(s)}</figure><div>${meta}<h3>${esc(s.headline)}</h3><p class="dek">${esc(s.dek)}</p>${tone(s.tone)}</div></a></li>`;
+}
+
+function yearlyToneChart() {
+  if (!stories.length) return '';
+  const years = new Map();
+  for (const story of stories) {
+    const year = Number(story.date.slice(0, 4));
+    if (!years.has(year)) years.set(year, {positive: 0, mixed: 0, critical: 0});
+    years.get(year)[story.tone]++;
+  }
+  const rows = [];
+  for (let year = Math.min(...years.keys()); year <= Math.max(...years.keys()); year++) {
+    const counts = years.get(year);
+    const summary = counts ? Object.entries(counts).map(([tone, n]) => n + ' ' + TONES[tone].toLowerCase()).join(', ') : 'No stories';
+    const marks = counts ? Object.entries(counts).map(([tone, n]) =>
+      Array.from({length:n}, () => `<i class="seg-${tone}" title="${esc(TONES[tone])}"></i>`).join('')
+    ).join('') : '<small>No stories</small>';
+    rows.push(`<li aria-label="${year}: ${summary}" title="${year}: ${summary}"><span>${year}</span><div aria-hidden="true">${marks}</div></li>`);
+  }
+  return `<figure class="yearly-tone"><figcaption>Coverage by year <small>One square per story · Through ${fullDate(D.today)}</small></figcaption><ol>${rows.join('')}</ol></figure>`;
 }
 
 function toneBar() {
@@ -74,17 +134,17 @@ function renderFeed() {
     <p class="topic-dek">A Singapore company now writes new skills directly into the human brain. Here is how business, science, culture and the technology’s critics are responding.</p>
     <p class="topic-meta"><span>${stories.length} stories</span><span>${Object.keys(D.outlets).length} publications</span><span>Updated ${fullDate(D.today)}</span><a href="${D.companySite}" target="_blank" rel="noopener">Cognova’s website ↗</a></p>
   </section>
-  <section class="lead wrap">
-    ${card(lead, 'lead')}
-    <div class="lead-side"><p class="label">Latest</p>${rest.slice(0, 4).map(s => card(s, 'side')).join('')}</div>
-  </section>
   <section class="pulse wrap">
-    <div class="pulse-tone"><p class="label">How the press sees it</p>${toneBar()}</div>
+    <div class="pulse-tone"><p class="label">How the press sees it</p>${toneBar()}${yearlyToneChart()}</div>
     <div class="pulse-sheet">
       <div><p class="label gain">Gains</p><ul>${gains.map(([k, v]) => `<li><a href="#/impact/${k}">${esc(v.label)}</a></li>`).join('')}</ul></div>
       <div><p class="label harm">Harms</p><ul>${harms.map(([k, v]) => `<li><a href="#/impact/${k}">${esc(v.label)}</a></li>`).join('')}</ul></div>
       <a class="pulse-link" href="#/impact">Is Synthetic Learning good for society? <span>Read the analysis →</span></a>
     </div>
+  </section>
+  <section class="lead wrap">
+    ${card(lead, 'lead')}
+    <div class="lead-side"><p class="label">Latest</p>${rest.slice(0, 4).map(s => card(s, 'side')).join('')}</div>
   </section>
   <section class="feed wrap">
     <div class="feed-main">
@@ -96,7 +156,7 @@ function renderFeed() {
     </div>
     <aside class="rail">
       <div class="rail-box"><p class="label">Timeline</p><ol class="mini-time">${D.timeline.map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join('')}</ol><a class="more" href="#/timeline">Full timeline →</a></div>
-      <div class="rail-box dark"><p class="label">Coverline Conversations</p><h3>Four interviews on living with Synthetic Learning</h3><ul class="rail-people">${D.interviews.map(i => `<li><b>${esc(i.role)}</b>${esc(i.name)}</li>`).join('')}</ul><a class="more" href="#/interviews">Watch →</a></div>
+      <div class="rail-box dark"><p class="label">Coverline Conversations</p><h3>${D.interviews.length} interviews on living with Synthetic Learning</h3><ul class="rail-people">${D.interviews.map(i => `<li><b>${esc(i.role)}</b>${esc(i.name)}</li>`).join('')}</ul><a class="more" href="#/interviews">Watch →</a></div>
       <div class="rail-box"><p class="label">Sources in this coverage</p><ul class="rail-outlets">${Object.keys(D.outlets).map(k => `<li>${outlet(k)}<small>${esc(D.outlets[k].about)}</small></li>`).join('')}</ul></div>
     </aside>
   </section>`;
@@ -109,6 +169,38 @@ function renderFeed() {
   return 'Cognova & Synthetic Learning · Full coverage';
 }
 
+const commentVotes = new Set();
+try {
+  for (const key of JSON.parse(localStorage.getItem('coverline-comment-votes') || '[]')) commentVotes.add(key);
+} catch { /* Votes still work for this visit when storage is unavailable. */ }
+
+function discussion(id) {
+  const comments = storyComments[id];
+  if (!comments?.length) return '';
+  const items = comments.map(([reader, likes, message, replyTo]) => {
+    const [name, avatar] = readers[reader];
+    const key = id + '/' + reader;
+    const voted = commentVotes.has(key);
+    const reply = replyTo ? `<span class="reply-context">Reply to ${esc(readers[replyTo][0])}</span>` : '';
+    return `<li class="reader-comment"><img src="media/readers/${avatar}.webp" alt="" width="40" height="40">
+      <div><b>${esc(name)}</b>${reply}<p>${esc(message)}</p>
+      <button type="button" class="comment-like" aria-label="Like comment by ${esc(name)}" aria-pressed="${voted}" data-vote="${esc(key)}" data-likes="${likes}"><span aria-hidden="true">♡</span> <span class="vote-count">${likes + Number(voted)}</span></button></div></li>`;
+  }).join('');
+  return `<section class="discussion wrap-narrow" aria-label="Reader discussion"><h2>Reader discussion <small>${comments.length}</small></h2><ol>${items}</ol></section>`;
+}
+
+view.addEventListener('click', event => {
+  const button = event.target.closest('button[data-vote]');
+  if (!button) return;
+  const key = button.dataset.vote;
+  const selected = !commentVotes.has(key);
+  if (selected) commentVotes.add(key);
+  else commentVotes.delete(key);
+  button.setAttribute('aria-pressed', String(selected));
+  button.querySelector('.vote-count').textContent = Number(button.dataset.likes) + Number(selected);
+  try { localStorage.setItem('coverline-comment-votes', JSON.stringify([...commentVotes])); } catch {}
+});
+
 function renderStory(id) {
   const s = byId[id];
   if (!s) return renderMissing();
@@ -116,6 +208,9 @@ function renderStory(id) {
     if (!p.startsWith('> ')) return `<p>${esc(p)}</p>`;
     const [q, cite] = p.slice(2).split('|');
     return `<blockquote><p>${esc(q)}</p>${cite ? `<cite>${esc(cite)}</cite>` : ''}</blockquote>`;
+  }).map((paragraph, i) => {
+    const photo = photosAfterParagraph[id]?.[i + 1];
+    return photo ? paragraph + `<figure class="body-photo">${captionedPhoto(photo)}</figure>` : paragraph;
   }).join('');
   const related = stories.filter(x => x.id !== s.id).map(x => [x, x.impacts.filter(k => s.impacts.includes(k)).length]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([x]) => x);
   const iv = s.interview && D.interviews.find(i => i.id === s.interview);
@@ -129,7 +224,7 @@ function renderStory(id) {
       <p class="story-dek">${esc(s.dek)}</p>
       <p class="byline">By <b>${esc(s.author)}</b><span>${fullDate(s.date)}</span>${tone(s.tone)}</p>
     </header>
-    <figure class="story-art wrap">${art(s)}</figure>
+    <figure class="story-art wrap">${photoCaptions[s.id] ? captionedPhoto(s.id) : art(s)}</figure>
     <div class="story-body wrap-narrow">${body}
       ${s.company ? `<p class="aside-link">Cognova’s own description of the process is on <a href="${D.companySite}" target="_blank" rel="noopener">its website ↗</a></p>` : ''}
       ${iv ? `<a class="watch" href="#/interviews"><span class="play" aria-hidden="true"></span><span><small>Watch · Coverline Conversations</small>${esc(iv.headline)}</span></a>` : ''}
@@ -137,6 +232,7 @@ function renderStory(id) {
       <p class="source-note">Originally published by ${esc(D.outlets[s.outlet].name)} on ${fullDate(s.date)}.</p>
     </div>
   </article>
+  ${discussion(s.id)}
   <section class="related wrap"><h2 class="section-title">More coverage</h2><ol class="list grid">${related.map(x => card(x)).join('')}</ol></section>`;
   return s.headline;
 }
@@ -253,15 +349,5 @@ function route() {
   else window.scrollTo({top: 0, behavior: 'instant'});
 }
 window.addEventListener('hashchange', route);
-
-document.getElementById('mast-date').textContent = (() => { const t = parse(D.today); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][t.getUTCDay()]}, ${fullDate(D.today)}`; })();
-document.getElementById('foot-sources').innerHTML = Object.keys(D.outlets).map(k => esc(D.outlets[k].name)).join(' · ');
-
-const root = document.documentElement;
-if (!root.dataset.theme) root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-document.getElementById('theme').addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('coverline-theme', root.dataset.theme); } catch {}
-});
 
 route();

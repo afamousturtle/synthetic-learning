@@ -8,10 +8,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def build(destination):
     source = ROOT / 'website'
-    assets = [source / name for name in ('index.html', 'style.css', 'app.js', 'data.js')]
+    assets = [source / name for name in ('index.html', 'about.html', 'style.css', 'app.js', 'data.js', 'comments.js', 'masthead.js')]
     videos = [source / 'interviews' / name for name in (
         'college_student.mp4', 'Cognova_CEO.mp4', 'HR_director.mp4', 'Alice_Song.mp4'
     )]
+    for folder in ('editorial', 'readers'):
+        assets.extend(sorted((source / 'media' / folder).glob('*.webp')))
     assets.extend(videos)
     for asset in assets:
         if not asset.is_file():
