@@ -96,7 +96,7 @@ function renderFeed() {
     </div>
     <aside class="rail">
       <div class="rail-box"><p class="label">Timeline</p><ol class="mini-time">${D.timeline.map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join('')}</ol><a class="more" href="#/timeline">Full timeline →</a></div>
-      <div class="rail-box dark"><p class="label">Coverline Conversations</p><h3>Three interviews on living with Synthetic Learning</h3><ul class="rail-people">${D.interviews.map(i => `<li><b>${esc(i.role)}</b>${esc(i.name)}</li>`).join('')}</ul><a class="more" href="#/interviews">Watch →</a></div>
+      <div class="rail-box dark"><p class="label">Coverline Conversations</p><h3>Four interviews on living with Synthetic Learning</h3><ul class="rail-people">${D.interviews.map(i => `<li><b>${esc(i.role)}</b>${esc(i.name)}</li>`).join('')}</ul><a class="more" href="#/interviews">Watch →</a></div>
       <div class="rail-box"><p class="label">Sources in this coverage</p><ul class="rail-outlets">${Object.keys(D.outlets).map(k => `<li>${outlet(k)}<small>${esc(D.outlets[k].about)}</small></li>`).join('')}</ul></div>
     </aside>
   </section>`;
@@ -198,16 +198,23 @@ function renderImpact() {
 }
 
 function renderInterviews() {
+  const interviews = [...D.interviews].sort((a, b) => b.recorded.localeCompare(a.recorded));
   view.innerHTML = `
   <section class="wrap iv-head">
     <p class="kicker">Coverline Conversations</p>
     <h1>Living with Synthetic Learning</h1>
-    <p class="topic-dek">A student, an employer and the founder of Cognova talk about what the technology changes.</p>
+    <p class="topic-dek">Hear from a neuroscientist on the early breakthrough, Cognova’s co-founder on selling skills, an HR director on hiring and a student who wonders whether we would still need exams if everyone could buy a SkillPack.</p>
   </section>
-  <section class="wrap iv-grid">${D.interviews.map(i => `
+  <section class="wrap iv-grid">${interviews.map(i => `
     <article class="iv" id="iv-${i.id}">
-      <div class="iv-video"><video controls playsinline preload="metadata" aria-label="Interview with ${esc(i.name)}"><source src="interviews/${i.file}#t=0.5" type="video/mp4"></video></div>
-      <p class="kicker">${esc(i.role)}</p><h2>${esc(i.headline)}</h2><p class="dek">${esc(i.dek)}</p><p class="iv-who"><b>${esc(i.name)}</b>${esc(i.title)}</p>
+      <div>
+        <div class="iv-video"><video controls playsinline preload="metadata" aria-label="Interview with ${esc(i.name)}"><source src="interviews/${i.file}#t=0.5" type="video/mp4"></video></div>
+        <p class="iv-who"><b>${esc(i.name)}</b>${esc(i.title)}<time datetime="${esc(i.recorded)}">Interviewed ${fullDate(i.recorded)}</time></p>
+      </div>
+      <div>
+        <p class="kicker">${esc(i.role)}</p><h2>${esc(i.headline)}</h2>
+        <dl class="iv-qa">${i.questions.map(([question, answer]) => `<div><dt>${esc(question)}</dt><dd>${esc(answer)}</dd></div>`).join('')}</dl>
+      </div>
     </article>`).join('')}
   </section>`;
   return 'Coverline Conversations';

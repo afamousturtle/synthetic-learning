@@ -10,7 +10,7 @@ def build(destination):
     source = ROOT / 'website'
     assets = [source / name for name in ('index.html', 'style.css', 'app.js', 'data.js')]
     videos = [source / 'interviews' / name for name in (
-        'college_student.mp4', 'Cognova_CEO.mp4', 'HR_director.mp4'
+        'college_student.mp4', 'Cognova_CEO.mp4', 'HR_director.mp4', 'Alice_Song.mp4'
     )]
     assets.extend(videos)
     for asset in assets:

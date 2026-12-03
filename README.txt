@@ -9,7 +9,7 @@ PAGES
   #/             Full coverage: lead story, latest, tone of coverage, gains and harms, filterable feed, timeline, sources
   #/story/<id>   Article pages, each styled with its publication's wordmark
   #/impact       Explainer: "Is Synthetic Learning good for society?" Balance sheet of gains and harms, five open questions, who gains and who bears the risk, limits, and an assessment
-  #/interviews   Coverline Conversations: student, HR director and Cognova's CEO
+  #/interviews   Coverline Conversations: student, HR director, Cognova’s CEO and neuroscientist Alice Song
   #/timeline     2033 to 2045, with the stories from each year
 
 Publications (all fictional): Ledger & Line, Synapse Weekly, The Clinical Record, Northgate Review, Common Ground, ATRIUM, bytefront, Civic Brief.
