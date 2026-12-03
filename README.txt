@@ -1,27 +1,35 @@
-COGNOVA — SYNTHETIC LEARNING
+COVERLINE — FULL COVERAGE: COGNOVA & SYNTHETIC LEARNING
 
-Open Cognova.html or website/index.html in a browser. Both use website/app.js and website/style.css, so JavaScript and styling edits appear in both after refreshing. No server or installation required. Optional Google Fonts fall back to system fonts offline.
+A news site gathering coverage of Cognova and its Synthetic Learning technology from publications around the world: business, science and health, society, culture, technology, policy and opinion. The site's date is Friday 9 June 2045.
 
-Six tabs: The technology, Research & development, Applications & impact, Artistic Practices, The critiques, Interviews & voices.
+The companion site is Cognova's own company website (https://afamousturtle.github.io/cognova/). Coverline links to it; Cognova does not link back. Content follows Cognova.md in the cognova repository.
 
-Presentation summaries appear first. Read details opens source material; Show details expands all original-text sections. Daylight / Night switches the theme and remembers your choice when browser storage is available.
+PAGES
 
-Interactions: neural visualization with pause/play; five-component technology map; seven-stage pipeline; research-category filters and year selection; six audience groups; societal impact comparison; three artwork views; five critique panels; four interview roles.
+  #/             Full coverage: lead story, latest, tone of coverage, gains and harms, filterable feed, timeline, sources
+  #/story/<id>   Article pages, each styled with its publication's wordmark
+  #/impact       Explainer: "Is Synthetic Learning good for society?" Balance sheet of gains and harms, five open questions, who gains and who bears the risk, limits, and an assessment
+  #/interviews   Coverline Conversations: student, HR director and Cognova's CEO
+  #/timeline     2033 to 2045, with the stories from each year
 
-The college student interview includes a playable video. Other photos, videos, and interview excerpts are placeholders. HR director works at an employer that has adopted Cognova. Product Ecosystem has been removed.
+Publications (all fictional): Ledger & Line, Synapse Weekly, The Clinical Record, Northgate Review, Common Ground, ATRIUM, bytefront, Civic Brief.
 
-Text is based on Synthetic Learning (1).md. No invented interview quotations or company slogans. Course credit is in the footer. The company, technology, and research are imaginary, set in 2045.
+FILES
 
-The website folder includes editable index.html, style.css, and app.js. Upload these three files and the website/interviews folder together to a static host. When opening Cognova.html, keep the website folder alongside it. Cognova.html loads the shared JavaScript and CSS from website; it is not a self-contained file.
+  website/index.html   page shell
+  website/data.js      stories, publications, impacts, open questions, interviews and timeline
+  website/app.js       rendering, routing, generated illustrations, theme switch
+  website/style.css    editorial styling, light and dark themes
+  website/interviews/  interview videos (Git LFS)
 
-GITHUB PAGES DEPLOYMENT
+PREVIEW
 
-Run in Terminal:
-  bash scripts/deploy_to_github_pages.sh
+  python3 -m http.server 4174 --directory website
 
-This uploads the folder, configures GitHub Pages to use GitHub Actions, and starts deployment. Sign in if prompted. If GitHub rejects workflow changes due to token scope, run gh auth refresh -h github.com -s workflow and rerun the script.
+The interview videos are stored with Git LFS. Run git lfs pull to play them locally.
 
-The deploy-pages.yml workflow deploys pushes to the default branch. It downloads the published MP4 from Git LFS and publishes website/index.html, style.css, app.js, and the video. Only website/interviews/college_student.mp4 is retained; original MOV files and duplicate root-level videos have been removed. To regenerate the MP4 from an external original, run python3 scripts/prepare_interview.py /path/to/college_student.mov.
+DEPLOYMENT
 
-Deployment progress: https://github.com/afamousturtle/synthetic-learning/actions
-Website after successful deployment: https://afamousturtle.github.io/synthetic-learning/
+.github/workflows/deploy-pages.yml publishes the site to GitHub Pages on every push to the default branch. scripts/build_pages.py copies the site files and the LFS videos into _site.
+
+Course: NYU Shanghai INTM-SHU 124, Emerging Technologies & Computational Arts.

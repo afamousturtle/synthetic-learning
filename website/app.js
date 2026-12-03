@@ -1,52 +1,260 @@
-const interviewVideoUrls=['college_student.mp4',null,'Cognova_CEO.mp4','HR_director.mp4'].map(file=>file?new URL(`interviews/${file}`,document.currentScript.src).href:null);
-const DATA={"intro": "Synthetic Learning is a cognitive computing technology that enables individuals to acquire knowledge and skills through computational integration rather than conventional learning. By mapping the brain's wiring, computing the changes a new skill requires on neuromorphic hardware, and writing those changes back into the biological brain, Synthetic Learning significantly reduces the time required to develop new capabilities. It transforms learning from a time-intensive biological process into a computational process, making knowledge and skills distributable and accessible on demand.", "core": [["Synaptic tracers", "Short-lived nanoparticles, delivered by IV infusion, that bind temporarily to synapses, making them readable and adjustable by the scanner."], ["Sync scanner", "A helmet-style scanner that reads and writes through the tracers, with no surgery."], ["The wiring map", "A complete record of one person’s roughly 86 billion neurons and 100 trillion connections, with the strength of each."], ["The neuromorphic array & the Mirror", "Hardware made of physical artificial neurons and synapses, which reproduces a brain's structure instead of simulating it as numbers. Loading a wiring map onto the array sets every connection to match the user's own, producing a Mirror, a reproduction of the user's brain. Each Mirror occupies one Mirror bay and is erased after use."], ["The synthesis model", "The specialized AI inside Cognova Core that computes each delta: the personal set of wiring changes for one user and one SkillPack."]], "limits": [["THE BODY GAP", "Synthetic Learning changes the brain, not the body. Knowledge transfers well, physical skills transfer poorly, because muscles, reflexes, and stamina remain untrained."], ["NO EXPERIENCE", "A SkillPack transfers what it specifies. Judgment built over years of practice does not come with it."], ["ROLLBACK", "Restoring from Cognova Vault returns the brain to its state at the time of the scan. Everything learned or experienced since is lost."], ["CLINIC ONLY", "Every session requires an infusion and takes place in a Cognova Studio."], ["NOT GUARANTEED", "Not every synthesis fully succeeds. The Certified test exists to confirm it did."], ["ONE AT A TIME", "Each cycle integrates a single SkillPack. A new pack requires a new scan, because once a delta is written the brain no longer matches its wiring map."]], "stages": [["Prime", "IV infusion of synaptic tracers that bind temporarily to synapses, making them readable and adjustable."], ["Read", "The Sync scanner maps the brain’s full wiring into a wiring map."], ["Mirror", "The map is loaded onto Core’s neuromorphic array, reproducing the brain’s structure in physical artificial neurons. A sealed copy of the map goes to Cognova Vault."], ["Synthesize", "Core combines the Mirror with SkillPack and computes the delta: a personal set of wiring changes."], ["Verify", "Core activates the updated Mirror in an evaluation state and tests it against the SkillPack’s benchmark tasks and a stability check of existing memory and personality."], ["Write", "The scanner drives the tracers to strengthen or weaken specific synapses. The Mirror is then erased."], ["Consolidate", "Changes stabilize during normal sleep, followed by the certification test."]], "papers": [["2033", "Foundational Research", "Okafor, C., et al.", "Transient synapse-specific nanoparticle labelling in the living primate brain.", "Journal of Synaptic Engineering, 4(2).", "Engineered nanoparticles, given by infusion, crossed into the brain of macaques and bound selectively to synapses. The particles reported the strength of each synapse under external imaging and were fully cleared within 48 hours, with no lasting effects observed."], ["2035", "Foundational Research", "Lindqvist, I., Rao, A., et al.", "Whole-brain imaging at synaptic resolution in a living human subject.", "Annals of Connectomics, 11(1).", "Using synaptic tracers and a new helmet-based scanner, the authors produced the first complete wiring map of a living human brain, without surgery. A repeat scan of the same subject a week later matched closely, showing that the method is reliable."], ["2036", "Foundational Research", "Chen, W., et al.", "Connectome sufficiency: predicting learned abilities from structure alone.", "Annals of Connectomics, 12(3).", "From the wiring maps of 212 volunteers, a model predicted which of 40 skills each person held, with 91% accuracy and no behavioural testing. The authors conclude that learned abilities are contained in the brain's structure."], ["2037", "Foundational Research", "Tanaka, H., et al.", "A neuromorphic array at human-brain scale.", "Neuromorphic Systems, 9(4).", "The paper describes hardware containing 90 billion physical artificial neurons, on which a full human wiring map can be loaded and run. A loaded map reproduced the activity patterns of the original brain on standard tasks."], ["2039", "Cognova Research", "Chen, W., Rao, A., et al.", "Delta synthesis: computing targeted skill acquisition in mirrored neural structure.", "Journal of Synaptic Engineering, 10(1).", "The authors introduce a model that, given a mirrored brain and a specification of a target ability, computes the wiring changes needed to produce that ability. Deltas computed for different individuals shared almost no changes, confirming that each must be personal."], ["2040", "Cognova Research", "Rao, A., Chen, W., et al.", "Externally written skill acquisition in adult volunteers: a first-in-human trial.", "Clinical Neurotechnology, 2(1).", "Twenty-four adults received a computed delta for a language none of them had studied. Nineteen reached conversational proficiency after consolidation, and no serious adverse events were reported."], ["2043", "Critical Research", "Voss, H.", "Someone in the machine? The moral status of the evaluation-state Mirror.", "Ethics of Emerging Technology, 18(2).", "Voss argues that a complete, activated reproduction of a brain cannot be assumed to lack experience, and that Cognova has offered no evidence that it does. She calls for erasure to be suspended until the question is settled."], ["2044", "Critical Research", "Haddad, F., et al.", "Residual synaptic tracer material in frequent users of Synthetic Learning.", "Clinical Neurotechnology, 6(3).", "Among 143 users who had received more than 60 infusions, tracer material was detected in 31% several months after their last session. No health effects were found, but the authors note that long-term consequences are unknown."]], "users": [["Career Changers", "Working adults who buy SkillPacks to get into a new field without years of retraining."], ["Employers", "Companies that use Cognova Enterprise to onboard new staff and retrain existing ones."], ["Migrants And Travelers", "People who acquire a language before or after relocating."], ["Access Initiative Recipients", "Low-income adults who receive one Foundation Catalog pack per year."], ["Artists", "Practitioners who treat the technology as a medium, as in *Tabula* and *The Instant Orchestra*."], ["Non-Users", "Members of the “Enough” movement."]], "works": [["Tabula", "Performance by Mara Velasco", [["THE WORK", "Velasco has her learned skills removed over public write sessions, lives for 30 days in a gallery without them, and is then restored from Cognova Vault."], ["INVERSE SKILLPACK", "Removal requires a pack that specifies abilities to take away. Velasco commissions one from an independent developer, and Cognova rejects it in Marketplace review."], ["THE FIGHT", "Velasco campaigns publicly, quoting Cognova's own value: \"Technology should expand individual freedom of choice.\" After four months Cognova reverses its decision, on three conditions: a medical waiver, clinical supervision, and that spoken language and basic self-care are left intact."], ["THE ENDING", "Restoring from the Vault erases everything since the scan. Velasco has no memory of the performance and knows it only through the footage."]]], ["The Instant Orchestra", "Organized by composer Idris Hallam", [["THE WORK", "Eighty people who have never played an instrument receive orchestral SkillPacks and perform Beethoven’s Fifth Symphony."], ["FUNDING", "A crowdfunding campaign covering 80 SkillPacks plus instruments and the venue."], ["THE RESULT", "Every player knows exactly how the music should sound, but few can make their hands produce it."]]], ["The March of Hours", "Organized by the “Enough” movement", [["THE MOVEMENT", "“Enough” is a slow-learning movement whose members refuse Synthetic Learning. Its slogan, “Already enough,” answers Cognova’s “Become more.”"], ["THE WORK", "Thousands march carrying hand-learned labels that name a skill and the time it took to learn: “Cello, 9,000 hours,” “Mandarin, 6 years,” “Carpentry, 22 years.”"], ["THE ROUTE", "The march ends outside a Cognova Studio."]]]], "critiques": [["THE MIRROR DEBATE", "Helena Voss argued that an activated Mirror may be a person, and that erasing it may be a death."], ["TRACER RETENTION", "Okafor’s 2033 paper reported full clearance in animals. Haddad’s 2044 study found tracer material in 31% of frequent users. Cognova says no health effects have been shown."], ["THE ACCESS GAP", "Critics note that the accessibility initiative only receives 5% of Mirror capacity."], ["PLATFORM POWER", "Cognova sells its own SkillPacks while reviewing those of its competitors, and decides which may be learned at all."], ["MACHINE TAUGHT", "A SkillPack is distilled from an AI model, not from a human expert. Critics ask what data those models were trained on, whether people who produced it were credited or paid, and what it means for humans to learn from machines."]], "positive": [["TIME", "Abilities that took years to acquire can now be acquired in weeks."], ["MOBILITY", "Workers displaced in one industry can move into another."], ["LANGUAGE", "Barriers between speakers of different languages are lowered."], ["ACCESS", "Education no longer depends on living near a school or affording years without income."]], "negative": [["CREDENTIAL INFLATION", "When skills can be bought, employers expect more of them."], ["A TWO-TIER SYSTEM", "Paying users can buy professional packs, while Access recipients can only get basic and vocational ones."], ["EMPLOYER POWER", "Workers may be expected to accept whatever packs their employer chooses."]], "coreShort": [["Synaptic tracers", "Temporary nanoparticles bound to synapses.", "Temporary nanoparticles"], ["Sync scanner", "Reads and writes through the tracers.", "Read + write"], ["Wiring map", "A complete record of neuron connections.", "86B neurons"], ["Neuromorphic array & Mirror", "A physical reproduction of your brain’s structure.", "Physical neural structure"], ["Synthesis model", "A personal set of wiring changes.", "Personal wiring changes"]], "stageShort": [["IV infusion", "Temporary tracers bind to synapses."], ["Full brain scan", "Record the wiring map."], ["Physical neural reproduction", "Store a sealed map in Vault."], ["Mirror + SkillPack", "Compute personal wiring changes."], ["Benchmark tasks", "Check existing memory and personality."], ["Adjust synapse strengths", "Erase the Mirror."], ["Sleep", "Stabilize changes. Take the certification test."]], "limitsShort": ["Brain changes, body remains untrained.", "Judgment can't be transferred.", "Restore previous scan, lose memory in between.", "In-person session. Infusion required.", "Success isn't guaranteed.", "One SkillPack, one scan."], "paperShort": [["Synaptic tracers", "48 h", "Full clearance in the animal study.", ["Infusion in macaques", "Synapse-specific binding", "No lasting effects observed"]], ["Living brain imaging", "1 week", "Repeat scans closely matched.", ["Complete human wiring map", "Synaptic resolution", "No surgery"]], ["Structure & ability", "91%", "Skill prediction accuracy.", ["212 volunteers · 40 skills", "No behavioural testing", "Abilities predicted from wiring"]], ["Neuromorphic array", "90B", "Physical artificial neurons.", ["Full human wiring map", "Brain-scale hardware", "Original activity patterns reproduced"]], ["Delta synthesis", "Personal", "Wiring changes for each individual.", ["Mirrored brain + target ability", "Individual deltas", "Almost no shared changes"]], ["First human trial", "19 / 24", "Reached conversational proficiency.", ["Previously unstudied language", "After consolidation", "No serious adverse events reported"]], ["Mirror ethics", "Experience?", "Moral status remains unsettled.", ["Activated reproduction of a brain", "Experience cannot be ruled out", "Call to suspend erasure"]], ["Frequent-use study", "31%", "Residual tracers among frequent users.", ["143 users · over 60 infusions", "Detected months after last session", "No health effects found; long-term effects unknown"]]], "userShort": ["A new field. Without years of retraining.", "Onboard new staff. Retrain existing teams.", "A language before or after relocation.", "One Foundation Catalog pack per year.", "Synthetic Learning as an artistic medium.", "Members of the Enough movement."], "positiveShort": ["Years of learning → weeks", "Move between industries", "Lower language barriers", "Beyond school location and years without income"], "negativeShort": ["Bought skills. Higher expectations.", "Professional packs for paying users; basic and vocational packs for Access.", "Workers expected to accept employer-chosen packs."], "artShort": [["30 days without learned skills", "", "Restoration erases every memory of the performance."], ["80 first-time players formed an orchestra", "", "They know the sound. Few can make their hands produce it."], ["Learning should be slowed down", "", ""]], "critiqueShort": [["Mirror personhood", "An activated Mirror may be a person. Erasure may be a death."], ["Tracer retention", "31% of frequent users. Residual material. No demonstrated health effects."], ["Access gap", "5% of Mirror capacity for the accessibility initiative."], ["Platform power", "Cognova sells packs—and reviews its competitors."], ["Machine taught", "AI-derived skills. Training data, credit, and compensation questioned."]]};
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rich=s=>escapeHTML(s).replace(/\*([^*]+)\*/g,'<i>$1</i>');
-let expanded=false;
-function detail(text,label='Read details'){return `<details class="source-detail" ${expanded?'open':''}><summary>${label}</summary><div class="source-text">${rich(text)}</div></details>`}
-function reveal(el){el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal')}
-function selectButtons(selector,index){$$(selector).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))}
-$('#original-intro').textContent=DATA.intro;
-$('#details-toggle').onclick=()=>{expanded=!expanded;$$('.source-detail').forEach(d=>d.open=expanded);$('#details-toggle').setAttribute('aria-pressed',String(expanded));$('#details-toggle').textContent=expanded?'Hide details':'Show details'};
-let theme=document.documentElement.dataset.theme;
-function syncTheme(){const light=theme==='light';document.documentElement.dataset.theme=theme;$('#theme-label').textContent=light?'Night':'Daylight';$('#theme-icon').textContent=light?'☾':'☼';$('#theme-toggle').setAttribute('aria-label',light?'Switch to night mode':'Switch to daylight mode');$('#theme-toggle').title=light?'Switch to night mode':'Switch to daylight mode';$('meta[name="theme-color"]').content=light?'#f4f7fa':'#101d2b';try{localStorage.setItem('cognova-theme',theme)}catch{};if(typeof refreshCanvasColors==='function')refreshCanvasColors()}
-$('#theme-toggle').onclick=()=>{theme=theme==='dark'?'light':'dark';syncTheme();drawNeural(performance.now())};
-const tabs=$$('[role=tab]');
-function activateTab(id,scroll=false){if(!tabs.some(t=>t.dataset.tab===id))id='technology';tabs.forEach(t=>{const active=t.dataset.tab===id;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1});$$('[role=tabpanel]').forEach(p=>p.hidden=p.id!==id);reveal(document.getElementById(id));if(scroll)window.scrollTo({top:0,behavior:'instant'});if(id==='technology')drawNeural(performance.now())}
-tabs.forEach((t,i)=>{t.onclick=()=>{history.pushState(null,'','#'+t.dataset.tab);activateTab(t.dataset.tab,true)};t.onkeydown=e=>{const n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(n!==null){e.preventDefault();tabs[n].click();tabs[n].focus()}}});window.addEventListener('popstate',()=>activateTab(location.hash.slice(1)));window.addEventListener('hashchange',()=>activateTab(location.hash.slice(1)));$$('a[href="#technology"]').forEach(a=>a.onclick=()=>activateTab('technology',true));$('#explore-process').onclick=()=>$('#process').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-$('#core-buttons').innerHTML=DATA.coreShort.map((c,i)=>`<button data-core="${i}" aria-pressed="${i===0}">${escapeHTML(c[0])}</button>`).join('');
-function showCore(i){selectButtons('[data-core]',i);const c=DATA.coreShort[i];$('#core-card').innerHTML=`<p class="component-type">CORE TECHNOLOGY</p><h3>${escapeHTML(c[0])}</h3><p class="component-short">${escapeHTML(c[1])}</p>${detail(DATA.core[i][1])}`;reveal($('#core-card'))}$$('[data-core]').forEach(b=>b.onclick=()=>showCore(+b.dataset.core));showCore(0);
-$('#limitations').innerHTML=DATA.limits.map((l,i)=>`<article class="limit-card"><h3>${escapeHTML(l[0].toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()))}</h3><p class="short">${escapeHTML(DATA.limitsShort[i])}</p>${detail(l[1])}</article>`).join('');
-let stage=0;
-$('.steps').innerHTML=DATA.stages.map((s,i)=>`<button data-stage="${i}" aria-pressed="${i===0}"><span class="step-dot" aria-hidden="true"></span>${s[0]}</button>`).join('');
-function stageSVG(n){const circles=Array.from({length:15},(_,i)=>{const a=i*2.4,r=30+Math.sqrt(i)*15;return {x:180+Math.cos(a)*r,y:125+Math.sin(a)*r*.75}});const network=circles.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${i%3===0?4:2.5}" class="node"/>${circles.slice(i+1).map(q=>Math.hypot(q.x-p.x,q.y-p.y)<80?`<path d="M${p.x} ${p.y}L${q.x} ${q.y}" stroke="currentColor" opacity=".2"/>`:'').join('')}`).join('');const frames=[
-`<path d="M150 38H210V106Q210 125 180 145Q150 125 150 106Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M158 78H202V106Q202 119 180 134Q158 119 158 106Z" fill="currentColor" opacity=".2"/><path d="M180 145V166Q180 180 215 180H270" fill="none" class="violet" stroke-width="1.5"/><circle cx="280" cy="180" r="8" class="violet-fill"/><circle cx="293" cy="164" r="4" class="node"/><circle cx="305" cy="188" r="5" class="node"/><path d="M137 38H223M180 17V38" stroke="currentColor"/><text x="180" y="231" text-anchor="middle">SYNAPTIC TRACERS</text>`,
-`<path d="M95 160V110A85 85 0 0 1 265 110V160" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 160V110A70 70 0 0 1 250 110V160" fill="none" class="violet" opacity=".5"/>${network}<path d="M70 125H290" class="violet" stroke-dasharray="4 5"/><text x="180" y="231" text-anchor="middle">WIRING MAP</text>`,
-`<rect x="75" y="30" width="210" height="185" rx="15" fill="none" class="violet"/><path d="M95 50H265M95 195H265" stroke="currentColor" opacity=".3"/>${network}<text x="180" y="247" text-anchor="middle">NEUROMORPHIC ARRAY · MIRROR</text>`,
-`<circle cx="93" cy="110" r="38" fill="none" stroke="currentColor"/><rect x="230" y="72" width="76" height="76" rx="12" fill="none" class="violet"/><text x="93" y="115" text-anchor="middle">MIRROR</text><text x="268" y="115" text-anchor="middle">SKILLPACK</text><path d="M132 110H228M180 110V175" stroke="currentColor" stroke-dasharray="4 5"/><circle cx="180" cy="190" r="29" fill="none" stroke="currentColor"/><text x="180" y="198" text-anchor="middle" style="font-size:28px;fill:var(--green)">Δ</text><text x="180" y="248" text-anchor="middle">PERSONAL WIRING CHANGES</text>`,
-`<circle cx="180" cy="120" r="85" fill="none" class="violet"/>${network}<circle cx="250" cy="65" r="25" fill="var(--surface)" stroke="currentColor"/><path d="M238 65L247 74L263 55" fill="none" stroke="currentColor" stroke-width="2"/><text x="180" y="239" text-anchor="middle">SKILLS · MEMORY · PERSONALITY</text>`,
-`${network}<path d="M70 53H110V95M290 192H250V150" fill="none" class="violet" stroke-width="1.5"/><path d="M133 121H228" stroke="currentColor" stroke-width="3"/><circle cx="133" cy="121" r="7" class="node"/><circle cx="228" cy="121" r="7" class="violet-fill"/><text x="180" y="239" text-anchor="middle">STRENGTHEN · WEAKEN</text>`,
-`<path d="M196 43A80 80 0 1 0 261 166A74 74 0 0 1 196 43Z" fill="none" class="violet" stroke-width="2"/><path d="M246 54V74M236 64H256M282 103V117M275 110H289" stroke="currentColor"/><path d="M100 190Q120 175 140 190Q160 205 180 190Q200 175 220 190" fill="none" stroke="currentColor"/><text x="180" y="243" text-anchor="middle">SLEEP · CERTIFICATION</text>`];return `<svg viewBox="0 0 360 270" role="img" aria-label="${DATA.stages[n][0]} conceptual illustration">${frames[n]}</svg>`}
-function showStage(n){stage=(n+7)%7;selectButtons('[data-stage]',stage);$('#stage-counter').textContent=`${stage+1} / 7`;$('#stage-art').innerHTML=stageSVG(stage);const s=DATA.stageShort[stage];$('#stage-copy').innerHTML=`<p class="eyebrow">${DATA.stages[stage][0].toUpperCase()}</p><h3>${escapeHTML(s[0])}</h3><p class="second-phrase">${escapeHTML(s[1])}</p>${detail(DATA.stages[stage][1])}`;reveal($('#stage-copy'))}$$('[data-stage]').forEach(b=>b.onclick=()=>showStage(+b.dataset.stage));$('#previous-stage').onclick=()=>showStage(stage-1);$('#next-stage').onclick=()=>showStage(stage+1);showStage(0);
-let researchGroup='all',paper=0;
-const groups=[['all','All'],['Foundational Research','Foundations'],['Cognova Research','Cognova'],['Critical Research','Critical']];$('#research-filters').innerHTML=groups.map((g,i)=>`<button data-group="${g[0]}" aria-pressed="${i===0}">${g[1]}</button>`).join('');
-function renderTimeline(){const indexes=DATA.papers.map((p,i)=>i).filter(i=>researchGroup==='all'||DATA.papers[i][1]===researchGroup);if(!indexes.includes(paper))paper=indexes[0];$('#timeline').innerHTML=indexes.map(i=>`<button data-paper="${i}" aria-pressed="${i===paper}"><b>${DATA.papers[i][0]}</b><span>${escapeHTML(DATA.paperShort[i][0])}</span></button>`).join('');$$('[data-paper]').forEach(b=>b.onclick=()=>showPaper(+b.dataset.paper));showPaper(paper)}
-function showPaper(i){paper=i;$$('[data-paper]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.paper===i)));const p=DATA.papers[i],s=DATA.paperShort[i];$('#paper').innerHTML=`<div class="research-stat"><strong>${escapeHTML(s[1])}</strong><p>${escapeHTML(s[2])}</p></div><div class="research-copy"><p class="eyebrow">${p[1].toUpperCase()} · ${p[0]}</p><h2>${escapeHTML(s[0])}</h2><ul class="phrase-list">${s[3].map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul><details class="source-detail" ${expanded?'open':''}><summary>Study details & reference</summary><div class="source-text"><p>${escapeHTML(p[5])}</p><p class="citation">${escapeHTML(p[2])} (${p[0]}). “${escapeHTML(p[3])}” <i>${escapeHTML(p[4])}</i></p></div></details></div>`;reveal($('#paper'))}$$('[data-group]').forEach(b=>b.onclick=()=>{researchGroup=b.dataset.group;$$('[data-group]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderTimeline()});renderTimeline();
-const userIcons=['◇','⌘','文','✧','◒','○'];
-$('#audience-buttons').innerHTML=DATA.users.map((u,i)=>`<button data-user="${i}" aria-pressed="${i===0}"><span aria-hidden="true">${userIcons[i]}</span>${escapeHTML(u[0])}</button>`).join('');
-function showUser(i){selectButtons('[data-user]',i);$('#audience-card').innerHTML=`<p class="eyebrow">${escapeHTML(DATA.users[i][0].toUpperCase())}</p><div class="audience-mark" aria-hidden="true">${['◇','⌘','文','1 / year','◒','○'][i]}</div><h2>${rich(DATA.users[i][1])}</h2>`;reveal($('#audience-card'))}$$('[data-user]').forEach(b=>b.onclick=()=>showUser(+b.dataset.user));showUser(0);
-$('#impact-columns').innerHTML=['positive','negative'].map(type=>`<article class="impact-panel ${type}" data-impact-panel="${type}"><h3>${type==='positive'?'Positive':'Negative'}</h3>${DATA[type].map((x,i)=>`<div class="impact-item"><h4>${escapeHTML(x[0])}</h4><p>${rich(x[1])}</p></div>`).join('')}</article>`).join('');$$('[data-impact]').forEach(b=>b.onclick=()=>{$$('[data-impact]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const v=b.dataset.impact;$$('[data-impact-panel]').forEach(x=>x.hidden=v!=='both'&&x.dataset.impactPanel!==v);$('#impact-columns').classList.toggle('single',v!=='both')});
-$('#art-selector').innerHTML=DATA.works.map((w,i)=>`<button data-art="${i}" aria-pressed="${i===0}">${escapeHTML(w[0])}</button>`).join('');
-function showArt(i){selectButtons('[data-art]',i);const w=DATA.works[i],s=DATA.artShort[i];$('#art-feature').innerHTML=`<div class="art-top"><div class="photo-placeholder art-photo"><span class="placeholder-icon" aria-hidden="true">▧</span><span>${escapeHTML(w[0])}</span><small>PHOTO PLACEHOLDER</small></div><div class="art-intro"><p class="eyebrow">${escapeHTML(w[1])}</p><h2>${escapeHTML(w[0])}</h2><div class="art-stat">${escapeHTML(s[0])}</div></div></div>${i!==2?`<div class="art-result"><p class="eyebrow">THE RESULT</p><p>${escapeHTML(s[2])}</p></div>`:''}<details class="source-detail" ${expanded?'open':''}><summary>Read the full practice</summary><div class="source-text art-source">${w[2].map(b=>`<div><h4>${escapeHTML(b[0])}</h4><p>${rich(b[1])}</p></div>`).join('')}</div></details>`;reveal($('#art-feature'))}$$('[data-art]').forEach(b=>b.onclick=()=>showArt(+b.dataset.art));showArt(0);
-$('#critique-buttons').innerHTML=DATA.critiques.map((c,i)=>`<button data-critique="${i}" aria-pressed="${i===0}">${escapeHTML(c[0].toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()))}</button>`).join('');
-function showCritique(i){selectButtons('[data-critique]',i);const c=DATA.critiques[i];$('#critique-card').innerHTML=`<p class="eyebrow">${escapeHTML(DATA.critiqueShort[i][0].toUpperCase())}</p><div class="critique-symbol" ${[1,2].includes(i)?'':'aria-hidden="true"'}>${['◉','31%','5%','⌘','AI'][i]}</div><h2>${escapeHTML(DATA.critiqueShort[i][1])}</h2>${detail(c[1])}`;reveal($('#critique-card'))}$$('[data-critique]').forEach(b=>b.onclick=()=>showCritique(+b.dataset.critique));showCritique(0);
-const voices=[['College Student','Sarah, senior majoring in Computer Science'],['Neuroscience researcher',''],['Cognova Executive','Arjun, Co-founder & CEO of Cognova Technologies'],['HR Director','Esther, HR Director at Kestrel Logic, a B2B software company.']];
-$('#voice-buttons').innerHTML=voices.map((v,i)=>`<button data-voice="${i}" aria-pressed="${i===0}"><span class="voice-icon" aria-hidden="true">${['◇','⌁','◈','⌘'][i]}</span>${v[0]}</button>`).join('');function showVoice(i){selectButtons('[data-voice]',i);const v=voices[i],videoUrl=interviewVideoUrls[i];$('#interview').innerHTML=`${videoUrl?`<video class="interview-video" controls playsinline preload="metadata" aria-label="${escapeHTML(v[0])} interview" ><source src="${videoUrl}" type="video/mp4">Your browser does not support embedded video. <a href="${videoUrl}">Download the ${escapeHTML(v[0])} interview</a>.</video>`:`<div class="video-placeholder" aria-label="${v[0]} video placeholder"><span class="play-outline" aria-hidden="true">▷</span><small>VIDEO PLACEHOLDER</small></div>`}<div class="interview-copy"><p class="eyebrow">INTERVIEW</p><h2>${v[0]}</h2>${v[1]?`<p>${v[1]}</p>`:''}${videoUrl?'':'<p class="pending">Interview excerpt placeholder.</p>'}</div>`;reveal($('#interview'))}$$('[data-voice]').forEach(b=>b.onclick=()=>showVoice(+b.dataset.voice));showVoice(0);
-const canvas=$('#neural'),ctx=canvas.getContext('2d');let greenColor,purpleColor;let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,paused=reduced,last=0,pointer={x:0,y:0};
-function refreshCanvasColors(){const s=getComputedStyle(document.documentElement);greenColor=s.getPropertyValue('--green').trim();purpleColor=s.getPropertyValue('--purple').trim()}
-function syncMotion(){$('#motion-toggle').textContent=paused?'Play animation':'Pause animation';$('#motion-toggle').setAttribute('aria-pressed',String(paused));$('#motion-toggle').setAttribute('aria-label',paused?'Play neural animation':'Pause neural animation')}
-$('#motion-toggle').onclick=()=>{paused=!paused;syncMotion();if(paused)drawNeural(last)};canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width-.5)*.3;pointer.y=((e.clientY-r.top)/r.height-.5)*.15;if(paused)drawNeural(last)});canvas.addEventListener('pointerleave',()=>{pointer.x=pointer.y=0;if(paused)drawNeural(last)});
-function drawNeural(t){if($('#technology').hidden||!ctx)return;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);const time=reduced?0:t*.000045;const pts=[];for(let i=0;i<235;i++){const z=1-2*(i+.5)/235,r=Math.sqrt(1-z*z),a=i*2.399+time+pointer.x;const x=Math.cos(a)*r,depth=Math.sin(a)*r,y=z;const tilt=.15+pointer.y,py=y*Math.cos(tilt)-depth*Math.sin(tilt),dz=y*Math.sin(tilt)+depth*Math.cos(tilt);const lobe=1+.065*Math.sin(a*5)+.035*Math.cos(z*12);pts.push({x:w/2+x*w*.37*lobe,y:h/2+py*h*.39*lobe,d:dz,purple:x>0.28})}for(let i=0;i<pts.length;i++){const p=pts[i];for(let j=i+1;j<pts.length;j++){const q=pts[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<w*.115&&Math.abs(p.d-q.d)<.4){ctx.strokeStyle=p.purple?purpleColor:greenColor;ctx.globalAlpha=(.05+.23*(p.d+1)/2)*(1-dist/(w*.115));ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}ctx.globalAlpha=.23+.65*(p.d+1)/2;ctx.fillStyle=p.purple?purpleColor:greenColor;ctx.beginPath();ctx.arc(p.x,p.y,.9+(p.d+1)*.7,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=.24;ctx.lineWidth=.8;ctx.strokeStyle=purpleColor;ctx.beginPath();ctx.ellipse(w/2,h/2,w*.44,h*.40,-.25,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;last=t}
-function animate(t){if(!paused&&!document.hidden&&!$('#technology').hidden&&t-last>40)drawNeural(t);requestAnimationFrame(animate)}
-syncTheme();syncMotion();activateTab(location.hash.slice(1));requestAnimationFrame(animate);window.addEventListener('resize',()=>drawNeural(paused?last:performance.now()));
+const D = window.COVERLINE;
+const view = document.getElementById('view');
+const byId = Object.fromEntries(D.stories.map(s => [s.id, s]));
+const stories = [...D.stories].sort((a, b) => b.date.localeCompare(a.date));
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const TONES = {positive: 'Positive', mixed: 'Mixed', critical: 'Critical'};
+const PALETTE = {
+  'Business': ['#efe3cc', '#b4651e'], 'Science & Health': ['#d9ebe8', '#1d6e69'], 'Society': ['#e8e1f1', '#6a4b9a'],
+  'Culture': ['#f2dcd7', '#a8362f'], 'Technology': ['#dbe4f3', '#2b55a3'], 'Policy': ['#e3ead7', '#4c6d27'], 'Opinion': ['#e9e5dd', '#262421']
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const parse = d => { const [y, m, day] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, day)); };
+const fullDate = d => { const t = parse(d); return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`; };
+function when(d) {
+  const days = Math.round((parse(D.today) - parse(d)) / 864e5);
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return `${days} days ago`;
+  if (days < 35) return `${Math.round(days / 7)} week${days < 11 ? '' : 's'} ago`;
+  return fullDate(d);
+}
+const outlet = (key, cls = '') => { const o = D.outlets[key]; return `<span class="om om-${o.style} ${cls}">${esc(o.name)}</span>`; };
+const tone = t => `<span class="tone tone-${t}">${TONES[t]}</span>`;
+
+/* Generated editorial illustrations, seeded by story id. */
+function seed(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+function art(story) {
+  const r = seed(story.id), [bg, ink] = PALETTE[story.section], kind = Math.floor(r() * 4);
+  let g = '';
+  if (kind === 0) {
+    const cx = 120 + r() * 160, cy = 60 + r() * 130;
+    for (let i = 1; i < 14; i++) g += `<circle cx="${cx}" cy="${cy}" r="${i * 22}" fill="none" stroke="${ink}" stroke-width="${i % 3 ? 1 : 2.5}" opacity="${0.15 + (i % 3 ? 0.25 : 0.55)}"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="9" fill="${ink}"/>`;
+  } else if (kind === 1) {
+    for (let i = 0; i < 16; i++) { const w = 40 + r() * 320, y = 14 + i * 14.5; g += `<rect x="${(400 - w) / 2}" y="${y}" width="${w}" height="6" rx="3" fill="${ink}" opacity="${0.18 + r() * 0.6}"/>`; }
+  } else if (kind === 2) {
+    for (let x = 0; x < 20; x++) for (let y = 0; y < 12; y++) { const big = r() < 0.08; g += `<circle cx="${14 + x * 19.5}" cy="${14 + y * 20}" r="${big ? 7 : 2.2}" fill="${ink}" opacity="${big ? 0.9 : 0.3}"/>`; }
+  } else {
+    for (let i = -10; i < 30; i++) g += `<line x1="${i * 22}" y1="0" x2="${i * 22 - 160}" y2="250" stroke="${ink}" stroke-width="1.4" opacity=".28"/>`;
+    g += `<circle cx="${110 + r() * 180}" cy="${70 + r() * 110}" r="${50 + r() * 30}" fill="${ink}" opacity=".9"/>`;
+  }
+  return `<svg class="art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${bg}"/>${g}</svg>`;
+}
+
+function card(s, size = 'row') {
+  const meta = `<p class="meta">${outlet(s.outlet)}<span>${esc(s.section)}</span><span>${when(s.date)}</span></p>`;
+  if (size === 'lead') return `<a class="lead-main" href="#/story/${s.id}"><figure>${art(s)}</figure>${meta}<h2>${esc(s.headline)}</h2><p class="dek">${esc(s.dek)}</p><p class="by">By ${esc(s.author)} ${tone(s.tone)}</p></a>`;
+  if (size === 'side') return `<a class="side-card" href="#/story/${s.id}">${meta}<h3>${esc(s.headline)}</h3>${tone(s.tone)}</a>`;
+  return `<li><a class="row" href="#/story/${s.id}"><figure>${art(s)}</figure><div>${meta}<h3>${esc(s.headline)}</h3><p class="dek">${esc(s.dek)}</p>${tone(s.tone)}</div></a></li>`;
+}
+
+function toneBar() {
+  const counts = {positive: 0, mixed: 0, critical: 0};
+  stories.forEach(s => counts[s.tone]++);
+  const total = stories.length;
+  return `<div class="tonebar" role="img" aria-label="${Object.entries(counts).map(([k, v]) => `${v} ${TONES[k].toLowerCase()}`).join(', ')} stories">${Object.entries(counts).map(([k, v]) => `<span class="seg seg-${k}" style="flex:${v}"></span>`).join('')}</div><ul class="tonekey">${Object.entries(counts).map(([k, v]) => `<li><i class="seg-${k}"></i>${TONES[k]} <b>${v}</b><small>${Math.round(v / total * 100)}%</small></li>`).join('')}</ul>`;
+}
+
+/* ---------- Views ---------- */
+let filter = {section: 'All', tone: 'All'};
+function feedList() {
+  const list = stories.filter(s => (filter.section === 'All' || s.section === filter.section) && (filter.tone === 'All' || s.tone === filter.tone));
+  return list.length ? list.map(s => card(s)).join('') : '<li class="empty">No stories match these filters.</li>';
+}
+function renderFeed() {
+  const [lead, ...rest] = stories;
+  const gains = Object.entries(D.impacts).filter(([, v]) => v.kind === 'gain');
+  const harms = Object.entries(D.impacts).filter(([, v]) => v.kind === 'harm');
+  view.innerHTML = `
+  <section class="topic wrap">
+    <p class="kicker">Full coverage</p>
+    <h1>Cognova &amp; Synthetic Learning</h1>
+    <p class="topic-dek">A Singapore company now writes new skills directly into the human brain. Here is how business, science, culture and the technology’s critics are responding.</p>
+    <p class="topic-meta"><span>${stories.length} stories</span><span>${Object.keys(D.outlets).length} publications</span><span>Updated ${fullDate(D.today)}</span><a href="${D.companySite}" target="_blank" rel="noopener">Cognova’s website ↗</a></p>
+  </section>
+  <section class="lead wrap">
+    ${card(lead, 'lead')}
+    <div class="lead-side"><p class="label">Latest</p>${rest.slice(0, 4).map(s => card(s, 'side')).join('')}</div>
+  </section>
+  <section class="pulse wrap">
+    <div class="pulse-tone"><p class="label">How the press sees it</p>${toneBar()}</div>
+    <div class="pulse-sheet">
+      <div><p class="label gain">Gains</p><ul>${gains.map(([k, v]) => `<li><a href="#/impact/${k}">${esc(v.label)}</a></li>`).join('')}</ul></div>
+      <div><p class="label harm">Harms</p><ul>${harms.map(([k, v]) => `<li><a href="#/impact/${k}">${esc(v.label)}</a></li>`).join('')}</ul></div>
+      <a class="pulse-link" href="#/impact">Is Synthetic Learning good for society? <span>Read the analysis →</span></a>
+    </div>
+  </section>
+  <section class="feed wrap">
+    <div class="feed-main">
+      <div class="feed-head"><h2 class="section-title">All coverage</h2>
+        <div class="chips" role="group" aria-label="Section">${['All', ...D.sections].map(x => `<button type="button" data-section="${esc(x)}" aria-pressed="${filter.section === x}">${esc(x)}</button>`).join('')}</div>
+        <div class="chips tones" role="group" aria-label="Tone">${['All', 'positive', 'mixed', 'critical'].map(x => `<button type="button" data-tone="${x}" aria-pressed="${filter.tone === x}">${x === 'All' ? 'All views' : TONES[x]}</button>`).join('')}</div>
+      </div>
+      <ol class="list" id="list">${feedList()}</ol>
+    </div>
+    <aside class="rail">
+      <div class="rail-box"><p class="label">Timeline</p><ol class="mini-time">${D.timeline.map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join('')}</ol><a class="more" href="#/timeline">Full timeline →</a></div>
+      <div class="rail-box dark"><p class="label">Coverline Conversations</p><h3>Three interviews on living with Synthetic Learning</h3><ul class="rail-people">${D.interviews.map(i => `<li><b>${esc(i.role)}</b>${esc(i.name)}</li>`).join('')}</ul><a class="more" href="#/interviews">Watch →</a></div>
+      <div class="rail-box"><p class="label">Sources in this coverage</p><ul class="rail-outlets">${Object.keys(D.outlets).map(k => `<li>${outlet(k)}<small>${esc(D.outlets[k].about)}</small></li>`).join('')}</ul></div>
+    </aside>
+  </section>`;
+  view.querySelectorAll('[data-section],[data-tone]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.section) filter.section = b.dataset.section; else filter.tone = b.dataset.tone;
+    view.querySelectorAll('[data-section]').forEach(x => x.setAttribute('aria-pressed', x.dataset.section === filter.section));
+    view.querySelectorAll('[data-tone]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tone === filter.tone));
+    document.getElementById('list').innerHTML = feedList();
+  }));
+  return 'Cognova & Synthetic Learning · Full coverage';
+}
+
+function renderStory(id) {
+  const s = byId[id];
+  if (!s) return renderMissing();
+  const body = s.body.map(p => {
+    if (!p.startsWith('> ')) return `<p>${esc(p)}</p>`;
+    const [q, cite] = p.slice(2).split('|');
+    return `<blockquote><p>${esc(q)}</p>${cite ? `<cite>${esc(cite)}</cite>` : ''}</blockquote>`;
+  }).join('');
+  const related = stories.filter(x => x.id !== s.id).map(x => [x, x.impacts.filter(k => s.impacts.includes(k)).length]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([x]) => x);
+  const iv = s.interview && D.interviews.find(i => i.id === s.interview);
+  view.innerHTML = `
+  <article class="story outlet-${D.outlets[s.outlet].style}">
+    <div class="story-top wrap-narrow"><a class="back" href="#/">← Full coverage</a></div>
+    <header class="story-head wrap-narrow">
+      <p class="story-source">${outlet(s.outlet, 'om-lg')}<span>${esc(D.outlets[s.outlet].about)}</span></p>
+      <p class="kicker">${esc(s.section)}</p>
+      <h1>${esc(s.headline)}</h1>
+      <p class="story-dek">${esc(s.dek)}</p>
+      <p class="byline">By <b>${esc(s.author)}</b><span>${fullDate(s.date)}</span>${tone(s.tone)}</p>
+    </header>
+    <figure class="story-art wrap">${art(s)}</figure>
+    <div class="story-body wrap-narrow">${body}
+      ${s.company ? `<p class="aside-link">Cognova’s own description of the process is on <a href="${D.companySite}" target="_blank" rel="noopener">its website ↗</a></p>` : ''}
+      ${iv ? `<a class="watch" href="#/interviews"><span class="play" aria-hidden="true"></span><span><small>Watch · Coverline Conversations</small>${esc(iv.headline)}</span></a>` : ''}
+      <div class="story-impacts"><p class="label">In this story</p>${s.impacts.map(k => `<a class="impact-tag kind-${D.impacts[k].kind}" href="#/impact/${k}">${esc(D.impacts[k].label)}</a>`).join('')}</div>
+      <p class="source-note">Originally published by ${esc(D.outlets[s.outlet].name)} on ${fullDate(s.date)}.</p>
+    </div>
+  </article>
+  <section class="related wrap"><h2 class="section-title">More coverage</h2><ol class="list grid">${related.map(x => card(x)).join('')}</ol></section>`;
+  return s.headline;
+}
+
+function storyLinks(key) {
+  return stories.filter(s => s.impacts.includes(key)).map(s => `<a href="#/story/${s.id}">${outlet(s.outlet)} ${esc(s.headline)}</a>`).join('');
+}
+function renderImpact() {
+  const block = kind => Object.entries(D.impacts).filter(([, v]) => v.kind === kind).map(([k, v]) => `
+    <article class="sheet-item" id="i-${k}"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p><div class="reported"><p class="label">Reported in</p>${storyLinks(k)}</div></article>`).join('');
+  view.innerHTML = `
+  <article class="explainer">
+    <header class="wrap-narrow ex-head">
+      <p class="kicker">Coverline Explainer</p>
+      <h1>Is Synthetic Learning good for society?</h1>
+      <p class="story-dek">Six years after Cognova was founded, the benefits are measurable in time. The costs are harder to count. Here is what the reporting shows.</p>
+      <p class="byline">By <b>the Coverline desk</b><span>Updated ${fullDate(D.today)}</span></p>
+    </header>
+    <div class="wrap-narrow ex-body">
+      <p class="lede">In 2040, twenty-four volunteers took part in the first human trial. Today Synthetic Learning is a commercial service, with Studios, a Marketplace of SkillPacks, enterprise contracts and a public-benefit programme. Its supporters say it frees human potential from time, money and geography. Its critics say it moves those limits somewhere else. Both are partly right.</p>
+      <h2>The balance sheet</h2>
+    </div>
+    <div class="wrap sheet">
+      <section class="sheet-col gain"><p class="sheet-label">Gains</p>${block('gain')}</section>
+      <section class="sheet-col harm"><p class="sheet-label">Harms</p>${block('harm')}</section>
+    </div>
+    <div class="wrap-narrow ex-body">
+      <h2>Five open questions</h2>
+      <p>These are not settled by the evidence so far. For each, here is what is known, what is disputed, and what Cognova says.</p>
+    </div>
+    <div class="wrap questions">${D.questions.map((q, i) => `
+      <article class="question" id="i-${q.key}"><span class="q-num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(q.title)}</h3>
+        <dl><div><dt>What we know</dt><dd>${esc(q.known)}</dd></div><div><dt>What is disputed</dt><dd>${esc(q.disputed)}</dd></div><div><dt>Cognova’s position</dt><dd>${esc(q.response)}</dd></div></dl>
+        <a class="more" href="#/story/${q.story}">Read the story →</a></article>`).join('')}
+    </div>
+    <div class="wrap-narrow ex-body">
+      <h2>Who gains, and who bears the risk</h2>
+      <div class="people-table" role="table" aria-label="Who gains and who bears the risk">
+        <div class="pt-row pt-head" role="row"><span role="columnheader">Group</span><span role="columnheader">Gains</span><span role="columnheader">Risks</span></div>
+        ${D.people.map(([g, a, b]) => `<div class="pt-row" role="row"><b role="cell">${esc(g)}</b><span role="cell">${esc(a)}</span><span role="cell">${esc(b)}</span></div>`).join('')}
+      </div>
+      <h2 id="i-body">Limits worth knowing</h2>
+      <ul class="limits">
+        <li><b>The body gap.</b> It changes the brain, not the body. Knowledge transfers well, physical skills poorly, as <a href="#/story/instant-orchestra">The Instant Orchestra</a> showed.</li>
+        <li><b>No experience.</b> A SkillPack transfers what it specifies. Judgment built over years of practice does not come with it.</li>
+        <li><b>Rollback has a cost.</b> Restoring from Vault erases everything learned or experienced since the scan, as <a href="#/story/tabula">Tabula</a> showed.</li>
+        <li><b>One at a time.</b> Each new skill needs a new scan, a new infusion and a new day in a Studio.</li>
+      </ul>
+      <h2>The balance so far</h2>
+      <p>The gains are concrete and immediate: years of study compressed into weeks, a route between industries for displaced workers, languages learned before a move, and, through the Access Initiative, free skills for adults who could never otherwise have afforded them.</p>
+      <p>The harms are slower and structural. They arrive through the job market rather than the clinic: employers expecting more, a catalogue divided by income, and companies that choose what their staff learn. None of them shows up in a Certified test.</p>
+      <p>The open questions are the hardest to weigh, because the evidence to settle them does not yet exist: whether the Mirror experiences anything, what retained tracers do over decades, and who should decide what may be learned. None has slowed adoption. All of them will shape how the technology is regulated.</p>
+      <h2>How the press sees it</h2>
+      ${toneBar()}
+      <p class="source-note">Based on the ${stories.length} stories in Coverline’s full coverage of Cognova and Synthetic Learning.</p>
+    </div>
+  </article>`;
+  return 'Is Synthetic Learning good for society?';
+}
+
+function renderInterviews() {
+  view.innerHTML = `
+  <section class="wrap iv-head">
+    <p class="kicker">Coverline Conversations</p>
+    <h1>Living with Synthetic Learning</h1>
+    <p class="topic-dek">A student, an employer and the founder of Cognova talk about what the technology changes.</p>
+  </section>
+  <section class="wrap iv-grid">${D.interviews.map(i => `
+    <article class="iv" id="iv-${i.id}">
+      <div class="iv-video"><video controls playsinline preload="metadata" aria-label="Interview with ${esc(i.name)}"><source src="interviews/${i.file}#t=0.5" type="video/mp4"></video></div>
+      <p class="kicker">${esc(i.role)}</p><h2>${esc(i.headline)}</h2><p class="dek">${esc(i.dek)}</p><p class="iv-who"><b>${esc(i.name)}</b>${esc(i.title)}</p>
+    </article>`).join('')}
+  </section>`;
+  return 'Coverline Conversations';
+}
+
+function renderTimeline() {
+  const years = D.timeline.map(([y, t]) => {
+    const items = stories.filter(s => s.date.startsWith(y)).reverse();
+    return `<li><span class="t-year">${y}</span><div><h3>${esc(t)}</h3>${items.map(s => `<a class="t-story" href="#/story/${s.id}">${outlet(s.outlet)}<span>${esc(s.headline)}</span></a>`).join('')}</div></li>`;
+  }).join('');
+  view.innerHTML = `
+  <section class="wrap-narrow iv-head"><p class="kicker">Timeline</p><h1>From a primate study to the March of Hours</h1><p class="topic-dek">Twelve years of Synthetic Learning, from the research that made it possible to the reactions it provokes.</p></section>
+  <section class="wrap-narrow"><ol class="timeline">${years}</ol></section>`;
+  return 'Timeline · Cognova & Synthetic Learning';
+}
+
+function renderMissing() {
+  view.innerHTML = `<section class="wrap-narrow iv-head"><p class="kicker">Not found</p><h1>This story is no longer available.</h1><p><a class="more" href="#/">Back to full coverage →</a></p></section>`;
+  return 'Not found';
+}
+
+/* ---------- Router ---------- */
+function route() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  const page = parts[0] || 'feed';
+  let title, focus = null;
+  if (page === 'story') title = renderStory(parts[1]);
+  else if (page === 'impact') { title = renderImpact(); focus = parts[1]; }
+  else if (page === 'interviews') title = renderInterviews();
+  else if (page === 'timeline') title = renderTimeline();
+  else title = renderFeed();
+  document.title = `${title} · Coverline`;
+  document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === (page === 'story' ? 'feed' : page) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const target = focus && document.getElementById(`i-${focus}`);
+  if (target) { target.scrollIntoView({block: 'center', behavior: 'instant'}); target.classList.add('flash'); }
+  else window.scrollTo({top: 0, behavior: 'instant'});
+}
+window.addEventListener('hashchange', route);
+
+document.getElementById('mast-date').textContent = (() => { const t = parse(D.today); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][t.getUTCDay()]}, ${fullDate(D.today)}`; })();
+document.getElementById('foot-sources').innerHTML = Object.keys(D.outlets).map(k => esc(D.outlets[k].name)).join(' · ');
+
+const root = document.documentElement;
+if (!root.dataset.theme) root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+document.getElementById('theme').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('coverline-theme', root.dataset.theme); } catch {}
+});
+
+route();

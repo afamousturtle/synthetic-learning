@@ -1,14 +1,40 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d2b"><meta name="description" content="Cognova’s Synthetic Learning: technology, research, applications, art, critiques, and interviews in an imagined 2045."><title>Cognova · Synthetic Learning</title><link rel="stylesheet" href="style.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('cognova-theme')||'dark'}catch{}</script></head>
-<body><a class="skip" href="#content">Skip to content</a><div class="site-shell"><header><a class="brand" href="https://afamousturtle.github.io/cognova/" aria-label="Cognova home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M29 8a15 15 0 1 0 0 24M30 14a8 8 0 1 0 0 12"/><circle cx="30" cy="20" r="3"/></svg>cognova</a><span class="place"><div class="view-controls"><button id="details-toggle" aria-pressed="false" title="Expand the original source details">Show details</button><button id="theme-toggle" aria-label="Switch to daylight mode" title="Switch to daylight mode"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">Daylight</span></button></div></header>
-<nav role="tablist" aria-label="Explore Cognova"><button role="tab" id="tab-technology" aria-controls="technology" data-tab="technology" aria-selected="true">The technology</button><button role="tab" id="tab-research" aria-controls="research" data-tab="research" aria-selected="false" tabindex="-1">Research & development</button><button role="tab" id="tab-impact" aria-controls="impact" data-tab="impact" aria-selected="false" tabindex="-1">Applications & impact</button><button role="tab" id="tab-artistic-practices" aria-controls="artistic-practices" data-tab="artistic-practices" aria-selected="false" tabindex="-1">Artistic Practices</button><button role="tab" id="tab-critiques" aria-controls="critiques" data-tab="critiques" aria-selected="false" tabindex="-1">The critiques</button><button role="tab" id="tab-voices" aria-controls="voices" data-tab="voices" aria-selected="false" tabindex="-1">Interviews & voices</button></nav>
-<main id="content">
-<section id="technology" role="tabpanel" aria-labelledby="tab-technology"><div class="hero"><div class="hero-copy"><h1>Synthetic<br><span>Learning</span><span class="title-dot">.</span></h1><p class="hero-description">Knowledge and skills through<br><strong>computational integration.</strong></p><div class="concept-strip" aria-label="Technology summary"><span>Map the brain</span><span>Compute changes</span><span>Write them back</span></div><details class="source-detail hero-detail"><summary>About Synthetic Learning</summary><p id="original-intro"></p></details><button class="primary" id="explore-process">Explore the process <span aria-hidden="true">+</span></button></div><div class="hero-visual"><div class="visual-caption"><span>THE WIRING MAP</span><span>86B neurons · 100T connections</span></div><canvas id="neural" aria-label="Interactive abstract neural visualization"></canvas><div class="visual-footer"><span>Become more.</span><button id="motion-toggle" aria-pressed="false" aria-label="Pause neural animation">Pause animation</button></div></div></div>
-<div class="section-heading"><div><p class="eyebrow">WHAT MAKES IT WORK</p><h2>Core Technologies</h2></div><span class="interaction-note">Select a component to explore</span></div><div class="core-explorer"><div class="core-map"><div class="core-orbit" aria-hidden="true"></div><div class="core-center" aria-hidden="true"><svg viewBox="0 0 180 180"><path d="M88 144C60 157 29 133 35 109C12 90 25 62 45 61C42 34 72 24 89 42C105 23 137 36 135 61C159 64 167 94 146 110C150 136 121 156 94 144M90 43V143M48 72C75 66 73 101 91 99M129 73C107 66 108 101 92 101M50 117C65 101 77 123 89 124M130 117C113 101 105 123 94 124"/></svg></div><div id="core-buttons" class="core-buttons" role="group" aria-label="Core technologies"></div></div><article id="core-card" class="core-card" aria-live="polite"></article></div>
-<div class="process-section section-block" id="process"><div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>The Pipeline</h2></div><div class="process-actions"><span id="stage-counter" class="counter">1 / 7</span><button class="icon-button" id="previous-stage" aria-label="Previous stage">−</button><button class="icon-button" id="next-stage" aria-label="Next stage">+</button></div></div><div class="steps" role="group" aria-label="Synthetic Learning stages"></div><div class="process-panel"><div id="stage-art" class="stage-art"></div><article id="stage-copy" class="stage-copy" aria-live="polite"></article></div></div>
-<div class="section-block"><div class="section-heading"><div><p class="eyebrow">WHAT IT DOESN'T DO</p><h2>Limitations</h2></div></div><div id="limitations" class="limitations"></div></div></section>
-<section id="research" role="tabpanel" aria-labelledby="tab-research" hidden><div class="page-intro"><h1>Research &<br><span>development.</span></h1></div><div class="section-tools"><div class="segmented" id="research-filters" role="group" aria-label="Filter research"></div><span class="interaction-note">Select a year to explore</span></div><div id="timeline" class="timeline" role="group" aria-label="Research milestones"></div><article id="paper" class="research-feature" aria-live="polite"></article></section>
-<section id="impact" role="tabpanel" aria-labelledby="tab-impact" hidden><div class="page-intro"><h1>Applications<br><span>& impact.</span></h1></div><div class="audience-explorer"><div id="audience-buttons" class="audience-buttons" role="group" aria-label="Users"></div><article id="audience-card" class="audience-card" aria-live="polite"></article></div><div class="section-block"><div class="section-heading"><h2>Impact on society</h2><div id="impact-filters" class="segmented" role="group" aria-label="View societal impacts"><button data-impact="both" aria-pressed="true">Compare</button><button data-impact="positive" aria-pressed="false">Positive</button><button data-impact="negative" aria-pressed="false">Negative</button></div></div><div class="impact-columns" id="impact-columns"></div></div></section>
-<section id="artistic-practices" role="tabpanel" aria-labelledby="tab-artistic-practices" hidden><div class="page-intro"><h1>Artistic<br><span>Practices.</span></h1></div><div class="art-selector" id="art-selector" role="group" aria-label="Artistic practices"></div><article id="art-feature" class="art-feature" aria-live="polite"></article></section>
-<section id="critiques" role="tabpanel" aria-labelledby="tab-critiques" hidden><div class="page-intro"><h1>The<br><span>critiques.</span></h1></div><div class="critique-explorer"><div id="critique-buttons" class="critique-buttons" role="group" aria-label="Critiques"></div><article id="critique-card" class="critique-card" aria-live="polite"></article></div></section>
-<section id="voices" role="tabpanel" aria-labelledby="tab-voices" hidden><div class="page-intro"><h1>Interviews<br><span>& voices.</span></h1></div><div id="voice-buttons" class="voice-buttons" role="group" aria-label="Interviewees"></div><article id="interview" class="interview" aria-live="polite"></article></section>
-</main><footer><a class="footer-brand" href="#technology">cognova</a><p>Become more.</p><small>A speculative course project · NYU Shanghai<br>INTM-SHU 124 Emerging Technologies & Computational Arts<br>Imagined company, technology, and research · Set in 2045</small></footer></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Full coverage of Cognova and Synthetic Learning: business, science, society, culture and opinion from publications worldwide.">
+<meta name="theme-color" content="#f6f3ec">
+<title>Cognova &amp; Synthetic Learning · Full coverage · Coverline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('coverline-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="mast">
+  <div class="mast-top">
+    <span class="mast-date" id="mast-date"></span>
+    <a class="logo" href="#/" aria-label="Coverline home"><span class="logo-mark" aria-hidden="true"></span>Coverline</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+  </div>
+  <nav class="mast-nav" aria-label="Sections">
+    <a href="#/" data-nav="feed">Full coverage</a>
+    <a href="#/impact" data-nav="impact">The impact</a>
+    <a href="#/interviews" data-nav="interviews">Interviews</a>
+    <a href="#/timeline" data-nav="timeline">Timeline</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer class="foot">
+  <div><a class="logo small" href="#/"><span class="logo-mark" aria-hidden="true"></span>Coverline</a><p>Coverline gathers reporting from publications around the world into full coverage of the stories that matter.</p></div>
+  <div class="foot-cols">
+    <div><b>Coverage</b><a href="#/">Cognova &amp; Synthetic Learning</a><a href="#/impact">The impact</a><a href="#/interviews">Interviews</a></div>
+    <div><b>Sources</b><span id="foot-sources"></span></div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def build(destination):
     source = ROOT / 'website'
-    assets = [source / name for name in ('index.html', 'style.css', 'app.js')]
+    assets = [source / name for name in ('index.html', 'style.css', 'app.js', 'data.js')]
     videos = [source / 'interviews' / name for name in (
         'college_student.mp4', 'Cognova_CEO.mp4', 'HR_director.mp4'
     )]
