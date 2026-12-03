@@ -1,3 +1,5 @@
 # Preserve large interview videos using Git Large File Storage.
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+website/interviews/Cognova_CEO.mp4 filter=lfs diff=lfs merge=lfs -text
+website/interviews/HR_director.mp4 filter=lfs diff=lfs merge=lfs -text

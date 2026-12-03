@@ -1,22 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-/* Shared design tokens: one type family, one scale, one interaction language. */
+/* Observatory palette and editorial typography. */
 :root {
   color-scheme: dark;
-  --font: 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
-  --bg: #111d1c;
-  --surface: #182724;
-  --surface2: #20332e;
-  --ink: #f1f4ee;
-  --muted: #aabcb3;
-  --line: #354a41;
-  --green: #c9efb5;
-  --green-ink: #193427;
-  --purple: #c9b8ef;
-  --purple-ink: #312546;
-  --soft-green: #c9efb50d;
-  --soft-purple: #c9b8ef0c;
-  --nav: #111d1cf2;
+  --font: 'DM Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Avenir Next', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --bg: #101d2b;
+  --surface: #182a3b;
+  --surface2: #20374b;
+  --ink: #f0f6fa;
+  --muted: #b2c3d0;
+  --line: #354b5f;
+  --green: #75d9cd;
+  --green-ink: #102c2c;
+  --purple: #f2ad96;
+  --purple-ink: #35221f;
+  --soft-green: #75d9cd12;
+  --soft-purple: #f2ad960d;
+  --nav: #101d2bf2;
   --shadow: 0 16px 48px #00000012;
   --radius: 1.25rem;
   --radius-control: .75rem;
@@ -33,19 +35,19 @@
 }
 :root[data-theme=light] {
   color-scheme: light;
-  --bg: #f3f7f4;
+  --bg: #f4f7fa;
   --surface: #ffffff;
-  --surface2: #e8f0e9;
-  --ink: #1a3028;
-  --muted: #52665c;
-  --line: #cbd9cf;
-  --green: #37633e;
-  --green-ink: #f5fbf2;
-  --purple: #75519b;
-  --purple-ink: #f5edff;
-  --soft-green: #37633e09;
-  --soft-purple: #75519b08;
-  --nav: #f3f7f4f2;
+  --surface2: #e8f0f4;
+  --ink: #182e43;
+  --muted: #50677a;
+  --line: #cbd9e2;
+  --green: #126d68;
+  --green-ink: #ffffff;
+  --purple: #a34530;
+  --purple-ink: #fff3ed;
+  --soft-green: #126d680c;
+  --soft-purple: #a345300a;
+  --nav: #f4f7faf2;
   --shadow: 0 16px 48px #234d2f08;
 }
 * { box-sizing: border-box; }
@@ -249,7 +251,7 @@ footer small { font-size: var(--text-small); line-height: 1.75; color: var(--mut
 #impact .audience-card { padding: clamp(1.75rem, 4vw, 3.5rem); }
 #impact .audience-card .eyebrow { margin-bottom: 1.5rem; }
 #impact .audience-mark { font-size: 3rem; margin-bottom: 2rem; }
-#impact .audience-card h2 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.75; font-weight: 400; letter-spacing: -.015em; text-wrap: pretty; max-width: 43ch; }
+#impact .audience-card h2 { font-family: var(--font); font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.5; font-weight: 400; letter-spacing: -.015em; text-wrap: pretty; max-width: 35ch; }
 #impact .section-heading h2 { font-size: clamp(1.75rem, 2.6vw, 2.125rem); }
 #impact .impact-columns { gap: clamp(1.25rem, 2.5vw, 2rem); }
 #impact .impact-panel { padding: clamp(1.5rem, 3vw, 2.5rem); }
@@ -356,4 +358,70 @@ footer small { font-size: var(--text-small); line-height: 1.75; color: var(--mut
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Spacious typography and a maritime palette across every view. */
+body { background-image: radial-gradient(ellipse at 90% 0%, var(--soft-green), transparent 45%); }
+header { min-height: 6.5rem; }
+.brand, .footer-brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -.07em; }
+.place, .component-type, .counter, .visual-caption, .citation { font-family: var(--font-mono); }
+.eyebrow, .component-type { font-size: .875rem; letter-spacing: .12em; font-weight: 600; }
+h1, .hero h1, .page-intro h1, #impact .page-intro h1 {
+  font-family: var(--font-display); font-size: clamp(3.25rem, 6.7vw, 6.25rem);
+  line-height: 1.04; font-weight: 500; letter-spacing: -.065em;
+}
+h1 > span:not(.title-dot) { font-style: normal; }
+h2, #impact .section-heading h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; letter-spacing: -.045em; }
+h3 { font-family: var(--font-display); font-weight: 500; }
+nav { gap: 1.5rem; border-bottom: 0; }
+nav button { font-weight: 500; border-bottom-width: 3px; }
+.hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; padding-block: 4.5rem 5.5rem; }
+.hero-copy::before { content: 'THE NEXT CHAPTER OF HUMAN POTENTIAL'; display: block; font-size: .875rem; letter-spacing: .1em; font-weight: 600; color: var(--muted); margin-bottom: 1.75rem; }
+.hero-description { font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.6; margin-block: 1.75rem; }
+.concept-strip { gap: .5rem; }
+.concept-strip span { background: var(--surface); border-color: transparent; border-radius: 2rem; padding: .4rem .8rem; }
+.primary { border-radius: 2rem; min-height: 3.5rem; padding: .85rem 1.5rem; font-size: 1rem; font-weight: 600; margin-top: 2rem; }
+.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.hero-visual { height: 31rem; background: radial-gradient(ellipse at 50% 45%, var(--soft-green), transparent 65%), var(--surface); border: 1px solid var(--line); border-radius: 2rem 2rem 7rem 2rem; padding: 1.75rem; }
+.visual-caption { flex-direction: column; align-items: flex-start; gap: .35rem; border: 0; font-size: .875rem; }
+.visual-caption span:first-child { color: var(--green); letter-spacing: .1em; }
+.visual-footer { border: 0; padding-right: 1.5rem; }
+.visual-footer > span { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
+#neural { inset: 5rem 0 4.5rem; height: calc(100% - 9.5rem); }
+.section-heading { margin-bottom: 2rem; }
+.section-heading .eyebrow { margin-bottom: .6rem; }
+.core-explorer { gap: 1.5rem; }
+.core-map { background-color: var(--surface); }
+.core-card { border-top: 3px solid var(--green); }
+.core-card h3, .stage-copy h3, .research-copy h2, .art-intro h2, .interview-copy h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 500; line-height: 1.2; }
+.core-buttons button { box-shadow: 0 6px 20px #0000000a; }
+.core-buttons button[aria-pressed=true] { font-weight: 600; }
+.research-stat strong { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 500; }
+.timeline button b { font-family: var(--font-display); font-size: 1.75rem; }
+.audience-card, .critique-card { border-top: 3px solid var(--purple); }
+.audience-card h2, .critique-card h2 { font-family: var(--font); font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.5; font-weight: 400; letter-spacing: -.02em; }
+#impact .audience-card h2 { font-family: var(--font); font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.5; max-width: 35ch; }
+.art-selector button, .voice-buttons button { background: var(--surface); }
+.art-selector button[aria-pressed=true], .voice-buttons button[aria-pressed=true] { background: var(--green); }
+.limit-card h3 { font-family: var(--font); font-weight: 600; }
+footer { padding-block: 3rem; }
+footer > p { font-family: var(--font-display); font-size: 1.5rem; color: var(--purple); }
+@media (max-width: 1050px) {
+  .hero { gap: 1.5rem; }
+  .hero-visual { height: 28rem; padding: 1.5rem; }
+}
+@media (max-width: 760px) {
+  header { min-height: 5.5rem; }
+  .hero { grid-template-columns: 1fr; padding-block: 3rem 4rem; gap: 2.5rem; }
+  .hero h1 { font-size: clamp(3.5rem, 12vw, 5.5rem); }
+  .hero-visual { height: 27rem; border-radius: 1.5rem 1.5rem 5rem 1.5rem; }
+  .hero-copy::before { font-size: .875rem; letter-spacing: .06em; }
+  .core-explorer { gap: 1rem; }
+}
+@media (max-width: 520px) {
+  .hero-visual { height: 25rem; padding: 1.25rem; }
+  .visual-footer { padding-right: .5rem; }
+  .visual-footer > span { font-size: 1.25rem; }
+  .page-intro h1, #impact .page-intro h1 { font-size: clamp(2.75rem, 11vw, 3.5rem); }
+  .concept-strip span { padding: .35rem .65rem; }
 }
