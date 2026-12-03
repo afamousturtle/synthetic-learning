@@ -222,12 +222,15 @@ blockquote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;f
 /* Interviews */
 .iv-head{padding-top:56px;padding-bottom:40px}
 .iv-grid{display:grid;gap:0;padding-bottom:90px}
-.iv{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:center;padding:34px 0;border-top:1px solid var(--rule)}
+.iv{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:start;padding:34px 0;border-top:1px solid var(--rule)}
 .iv:first-child{border-top:2px solid var(--ink)}
 .iv-video{aspect-ratio:16/9;background:#0d0c0b;border-radius:6px;overflow:hidden}
 .iv-video video{width:100%;height:100%;object-fit:contain;display:block;background:radial-gradient(circle at 50% 40%,#2a2622,#0d0c0b)}
 .iv h2{font-size:26px;line-height:1.15}
-.iv .dek{margin-top:8px;font-family:var(--serif);font-size:17px;color:var(--ink-2)}
+.iv-qa{margin:18px 0 0}
+.iv-qa div+div{margin-top:16px}
+.iv-qa dt{font-size:15px;font-weight:700;line-height:1.35}
+.iv-qa dd{margin:4px 0 0;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink-2)}
 .iv-who{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-2);font-size:13px;color:var(--muted);display:flex;flex-direction:column}
 .iv-who b{color:var(--ink);font-weight:600}
 
