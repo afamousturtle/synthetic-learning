@@ -198,17 +198,18 @@ function renderImpact() {
 }
 
 function renderInterviews() {
+  const interviews = [...D.interviews].sort((a, b) => b.recorded.localeCompare(a.recorded));
   view.innerHTML = `
   <section class="wrap iv-head">
     <p class="kicker">Coverline Conversations</p>
     <h1>Living with Synthetic Learning</h1>
-    <p class="topic-dek">A computer science student, an HR director, Cognova co-founder Arjun Rao and a neuroscientist discuss how people learn, what employers value and who gets access to SkillPacks.</p>
+    <p class="topic-dek">Hear from a neuroscientist on the early breakthrough, Cognova’s co-founder on selling skills, an HR director on hiring and a student who wonders what finals would measure if everyone could buy a SkillPack.</p>
   </section>
-  <section class="wrap iv-grid">${D.interviews.map(i => `
+  <section class="wrap iv-grid">${interviews.map(i => `
     <article class="iv" id="iv-${i.id}">
       <div>
         <div class="iv-video"><video controls playsinline preload="metadata" aria-label="Interview with ${esc(i.name)}"><source src="interviews/${i.file}#t=0.5" type="video/mp4"></video></div>
-        <p class="iv-who"><b>${esc(i.name)}</b>${esc(i.title)}</p>
+        <p class="iv-who"><b>${esc(i.name)}</b>${esc(i.title)}<time datetime="${esc(i.recorded)}">Interviewed ${fullDate(i.recorded)}</time></p>
       </div>
       <div>
         <p class="kicker">${esc(i.role)}</p><h2>${esc(i.headline)}</h2>

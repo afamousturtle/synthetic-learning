@@ -254,27 +254,27 @@ window.COVERLINE = {
   ],
 
   interviews: [
-    {id: 'sarah',  file: 'college_student.mp4', role: 'Student',  name: 'Sarah', title: 'Senior, Computer Science',
+    {id: 'sarah', recorded: '2045-06-08',  file: 'college_student.mp4', role: 'Student',  name: 'Sarah', title: 'Senior, Computer Science',
      headline: 'A student on Synthetic Learning', questions: [
        ['Would you use a SkillPack to study?', 'Sarah would use one to prepare for finals. If everyone could buy the course material and learn it instantly, she wonders what an exam would measure.'],
        ['What would change for students?', 'Sarah would use a pack for the career skills her parents expect her to learn, then spend the time she saves making music.'],
        ['What would universities be for?', 'She imagines borrowing SkillPacks for free like library books, then working with professors to put ideas from different fields to use.']
      ]},
-    {id: 'esther', file: 'HR_director.mp4',     role: 'Employer', name: 'Esther', title: 'HR Director, Kestrel Logic',
+    {id: 'esther', recorded: '2045-05-12', file: 'HR_director.mp4',     role: 'Employer', name: 'Esther', title: 'HR Director, Kestrel Logic',
      headline: 'An HR director on hiring after Synthetic Learning', questions: [
        ['Why use SkillPacks for training?', 'Esther says online courses take 10 to 20 hours, and their tests reveal little about what employees can do. She expects SkillPacks to save time and money.'],
        ['How does hiring change?', 'Esther would give more weight to how candidates think and work, opening roles to people without a background in the field.'],
        ['Can a SkillPack substitute for experience?', 'Experienced hires have handled accidents and managed risk. Esther would give a SkillPack-trained hire time to show that judgment on the job.'],
        ['Can employees opt out?', 'Esther says employees can learn another way without a penalty. She expects more people to opt in if they see it work.']
      ]},
-    {id: 'arjun',  file: 'Cognova_CEO.mp4',     role: 'Founder',  name: 'Dr. Arjun Rao', title: 'Co-founder & CEO, Cognova',
+    {id: 'arjun', recorded: '2044-06-10',  file: 'Cognova_CEO.mp4',     role: 'Founder',  name: 'Dr. Arjun Rao', title: 'Co-founder & CEO, Cognova',
      headline: 'Arjun Rao on Cognova and “Become more”', questions: [
        ['Why start Cognova?', 'Rao wanted people with little time or money for school to have a chance to learn new skills.'],
        ['How does the business pay for that mission?', 'Sales help fund the computing infrastructure. The Access Initiative offers free SkillPacks to disadvantaged communities.'],
        ['What about pressure to keep upgrading?', 'Rao says he underestimated how quickly employers would expect upgrades. He wants people to choose whether and when to use them.'],
        ['Who still gets left out?', 'Rao acknowledges that access to advanced SkillPacks is still unequal.']
      ]},
-    {id: 'alice', file: 'Alice_Song.mp4', role: 'Neuroscientist', name: 'Alice Song', title: 'Assistant Professor, Department of Neurobiology, Stanford University School of Medicine',
+    {id: 'alice', recorded: '2040-05-24', file: 'Alice_Song.mp4', role: 'Neuroscientist', name: 'Alice Song', title: 'Assistant Professor, Department of Neurobiology, Stanford University School of Medicine',
      headline: 'A neuroscientist on how we learn', questions: [
        ['What makes Synthetic Learning a breakthrough?', 'Song says recordings of brain activity give researchers a way to model what happens as people turn sights and sounds into understanding.'],
        ['What could the model miss?', 'People with different backgrounds find their own ways to learn. Song worries that relying on a single algorithm could limit that creativity.']
