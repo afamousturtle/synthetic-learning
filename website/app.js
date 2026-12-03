@@ -203,7 +203,7 @@ function renderInterviews() {
   <section class="wrap iv-head">
     <p class="kicker">Coverline Conversations</p>
     <h1>Living with Synthetic Learning</h1>
-    <p class="topic-dek">Hear from a neuroscientist on the early breakthrough, Cognova’s co-founder on selling skills, an HR director on hiring and a student who wonders what finals would measure if everyone could buy a SkillPack.</p>
+    <p class="topic-dek">Hear from a neuroscientist on the early breakthrough, Cognova’s co-founder on selling skills, an HR director on hiring and a student who wonders whether we would still need exams if everyone could buy a SkillPack.</p>
   </section>
   <section class="wrap iv-grid">${interviews.map(i => `
     <article class="iv" id="iv-${i.id}">

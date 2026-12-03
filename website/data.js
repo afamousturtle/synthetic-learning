@@ -256,7 +256,7 @@ window.COVERLINE = {
   interviews: [
     {id: 'sarah', recorded: '2045-06-08',  file: 'college_student.mp4', role: 'Student',  name: 'Sarah', title: 'Senior, Computer Science',
      headline: 'A student on Synthetic Learning', questions: [
-       ['Would you use a SkillPack to study?', 'Sarah would use one to prepare for finals. If everyone could buy the course material and learn it instantly, she wonders what an exam would measure.'],
+       ['Would you use a SkillPack to study?', 'Sarah would use one to study for exams. If everyone could learn the course material instantly, she wonders whether exams would still be necessary.'],
        ['What would change for students?', 'Sarah would use a pack for the career skills her parents expect her to learn, then spend the time she saves making music.'],
        ['What would universities be for?', 'She imagines borrowing SkillPacks for free like library books, then working with professors to put ideas from different fields to use.']
      ]},
