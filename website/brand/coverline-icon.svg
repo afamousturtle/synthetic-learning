@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title">
+  <title id="title">Coverline C</title>
+  <rect width="800" height="800" rx="116" fill="#f6f3ec"/>
+  <g fill="#171410" transform="translate(66 732) scale(1 -1)">
+    <path d="M598 175C568 101 508 46 422 46C292 46 228 157 228 335C228 520 302 622 421 622C459 622 493 611 523 586L601 634C546 662 484 680 408 680C187 680 35 542 35 329C35 116 180 -17 385 -17C500 -17 580 40 632 149Z"/>
+    <path fill="var(--accent, #b62720)" d="M549 558L636 611L636 449L598 449Z"/>
+  </g>
+</svg>
