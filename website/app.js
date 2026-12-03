@@ -202,7 +202,7 @@ function renderInterviews() {
   <section class="wrap iv-head">
     <p class="kicker">Coverline Conversations</p>
     <h1>Living with Synthetic Learning</h1>
-    <p class="topic-dek">A student, an employer, the founder of Cognova and a neuroscientist talk about what the technology changes.</p>
+    <p class="topic-dek">A computer science student, an HR director, Cognova co-founder Arjun Rao and a neuroscientist discuss how people learn, what employers value and who gets access to SkillPacks.</p>
   </section>
   <section class="wrap iv-grid">${D.interviews.map(i => `
     <article class="iv" id="iv-${i.id}">
