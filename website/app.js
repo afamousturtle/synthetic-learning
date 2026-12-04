@@ -26,6 +26,15 @@ const tone = t => `<span class="tone tone-${t}">${TONES[t]}</span>`;
 /* Generated editorial illustrations, seeded by story id. */
 function seed(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 const photoCaptions = {
+  "oral-exam": "An examiner introduces a misunderstanding into the Portuguese oral at Harbour College.",
+  "keep-the-exam": "Students talk outside the examination room after the common oral.",
+  "judged-on-potential": "Candidates prepare to speak in front of the assessment panel.",
+  "language-hearing": "A nurse speaks at a public hearing on the Foundation Catalog.",
+  "ordinary-training": "A new analyst shadows an experienced colleague at a support desk.",
+  "infusion-record": "A technician discusses previous training appointments with an occupational-health physician.",
+  "second-rehearsal": "An adult violinist returns to the rehearsal room for a bow lesson.",
+  "consent-day-twenty": "A gallery discussion revisits clinical oversight during Tabula.",
+
   "first-studio": "Visitors see the Sync scanner at the opening of Cognova’s first Studio in Singapore.",
   "mirror-hardware": "A Mirror bay in Cognova Core. The hardware remains in place when a customer’s wiring map is erased.",
   "marketplace-screen": "The Marketplace in Cognova Learn. Cognova reviews third-party SkillPacks before listing them.",
@@ -123,6 +132,31 @@ function feedList() {
   const list = stories.filter(s => (filter.section === 'All' || s.section === filter.section) && (filter.tone === 'All' || s.tone === filter.tone));
   return list.length ? list.map(s => card(s)).join('') : '<li class="empty">No stories match these filters.</li>';
 }
+function perspectiveIndex() {
+  return `<section class="perspectives wrap"><h2 class="section-title">Perspectives</h2>
+    <div class="perspective-grid">${D.perspectives.map(p => `<a href="#/perspectives/${p.id}"><span class="kicker">${esc(p.label)}</span><h3>${esc(p.question)}</h3></a>`).join('')}</div></section>`;
+}
+function renderPerspectives(id) {
+  if (!id) { view.innerHTML = perspectiveIndex(); return 'Perspectives'; }
+  const p = D.perspectives.find(item => item.id === id);
+  if (!p) return renderMissing();
+  const [first] = p.stories;
+  const iv = p.interview && D.interviews.find(i => i.id === p.interview[0]);
+  view.innerHTML = `<article class="wrap-narrow perspective-detail">
+    <a class="back" href="#/perspectives">← All perspectives</a>
+    <p class="kicker">${esc(p.label)}</p><h1>${esc(p.question)}</h1><p class="story-dek">${esc(p.intro)}</p>
+    <figure>${captionedPhoto(first[0])}</figure>
+    <p class="perspective-fact">${esc(p.fact)}</p>
+    <ol>${p.stories.map(([id, role, reason]) => { const story = byId[id]; return `<li><p class="meta">${outlet(story.outlet)}<span>${esc(role)}</span></p><h2><a href="#/story/${id}">${esc(story.headline)}</a></h2><p>${esc(reason)}</p></li>`; }).join('')}</ol>
+    ${iv ? `<a class="more" href="#/interviews/${iv.id}">Interview · ${esc(iv.name)}: ${esc(p.interview[1])} →</a>` : ''}
+  </article>`;
+  return p.label + ' · Perspectives';
+}
+function storyPerspectives(id) {
+  const links = D.perspectives.filter(p => p.stories.some(([key]) => key === id));
+  return links.length ? `<aside class="story-perspectives"><p class="label">Read across perspectives</p>${links.map(p => `<a href="#/perspectives/${p.id}">${esc(p.question)} →</a>`).join('')}</aside>` : '';
+}
+
 function renderFeed() {
   const [lead, ...rest] = stories;
   const gains = Object.entries(D.impacts).filter(([, v]) => v.kind === 'gain');
@@ -142,6 +176,7 @@ function renderFeed() {
       <a class="pulse-link" href="#/impact">Is Synthetic Learning good for society? <span>Read the analysis →</span></a>
     </div>
   </section>
+  ${perspectiveIndex()}
   <section class="lead wrap">
     ${card(lead, 'lead')}
     <div class="lead-side"><p class="label">Latest</p>${rest.slice(0, 4).map(s => card(s, 'side')).join('')}</div>
@@ -227,7 +262,8 @@ function renderStory(id) {
     <figure class="story-art wrap">${photoCaptions[s.id] ? captionedPhoto(s.id) : art(s)}</figure>
     <div class="story-body wrap-narrow">${body}
       ${s.company ? `<p class="aside-link">Cognova’s own description of the process is on <a href="${D.companySite}" target="_blank" rel="noopener">its website ↗</a></p>` : ''}
-      ${iv ? `<a class="watch" href="#/interviews"><span class="play" aria-hidden="true"></span><span><small>Watch · Coverline Conversations</small>${esc(iv.headline)}</span></a>` : ''}
+      ${iv ? `<a class="watch" href="#/interviews/${iv.id}"><span class="play" aria-hidden="true"></span><span><small>Watch · Coverline Conversations</small>${esc(iv.headline)}</span></a>` : ''}
+      ${storyPerspectives(id)}
       <div class="story-impacts"><p class="label">In this story</p>${s.impacts.map(k => `<a class="impact-tag kind-${D.impacts[k].kind}" href="#/impact/${k}">${esc(D.impacts[k].label)}</a>`).join('')}</div>
       <p class="source-note">Originally published by ${esc(D.outlets[s.outlet].name)} on ${fullDate(s.date)}.</p>
     </div>
@@ -339,11 +375,14 @@ function route() {
   let title, focus = null;
   if (page === 'story') title = renderStory(parts[1]);
   else if (page === 'impact') { title = renderImpact(); focus = parts[1]; }
+  else if (page === 'perspectives') title = renderPerspectives(parts[1]);
   else if (page === 'interviews') title = renderInterviews();
   else if (page === 'timeline') title = renderTimeline();
   else title = renderFeed();
   document.title = `${title} · Coverline`;
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === (page === 'story' ? 'feed' : page) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const interviewTarget = page === 'interviews' && parts[1] && document.getElementById('iv-' + parts[1]);
+  if (interviewTarget) { interviewTarget.scrollIntoView({block:'start',behavior:'instant'}); return; }
   const target = focus && document.getElementById(`i-${focus}`);
   if (target) { target.scrollIntoView({block: 'center', behavior: 'instant'}); target.classList.add('flash'); }
   else window.scrollTo({top: 0, behavior: 'instant'});

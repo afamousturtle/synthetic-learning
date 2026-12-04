@@ -312,3 +312,23 @@ blockquote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;f
 .yearly-tone li{display:grid;grid-template-columns:3em 1fr;align-items:center;min-height:22px;font:500 12px var(--sans);font-variant-numeric:tabular-nums}
 .yearly-tone li div{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
 .yearly-tone i{width:12px;height:12px;border-radius:2px}
+
+.perspectives{padding-top:26px;padding-bottom:20px}
+.perspective-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.perspective-grid>a{padding:18px 4px 18px 0;border-bottom:1px solid var(--rule)}
+.perspective-grid .kicker{display:block;margin-bottom:5px}
+.perspective-grid h3{font-size:clamp(19px,2vw,25px);line-height:1.18}
+.perspective-grid a:hover h3,.perspective-detail h2 a:hover,.story-perspectives a:hover{text-decoration:underline}
+.perspective-detail{padding-block:36px 70px}
+.perspective-detail>.kicker{margin-top:30px}
+.perspective-detail h1{font-size:clamp(36px,5vw,60px);line-height:1.04}
+.perspective-detail>figure{margin:24px 0;background:none;overflow:visible}
+.perspective-detail>figure img{height:auto;display:block}
+.perspective-fact{padding:16px 20px;border-left:3px solid var(--red);background:var(--card)}
+.perspective-detail li{padding:21px 0;border-bottom:1px solid var(--rule)}
+.perspective-detail li>p:last-child{margin-top:6px;color:var(--ink-2)}
+.story-perspectives{border-block:1px solid var(--rule);padding:16px 0;margin:24px 0}
+.story-perspectives a{display:block;color:var(--red);font-family:var(--serif);font-size:1.2rem}
+.iv[id]{scroll-margin-top:125px}
+@media(max-width:750px){.perspective-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px}.mast-nav{flex-wrap:wrap}}
+@media(max-width:480px){.perspective-grid h3{font-size:19px}}

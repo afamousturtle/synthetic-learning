@@ -8,7 +8,8 @@ Coverline is a speculative news site set on **9 June 2045**. In this world, the 
 
 A good place to start is [the Instant Orchestra](https://afamousturtle.github.io/synthetic-learning/#/story/instant-orchestra). Eighty beginners acquire the knowledge to read Beethoven’s Fifth. On stage, they discover how much of playing an instrument lives in their hands. In [the career changers’ story](https://afamousturtle.github.io/synthetic-learning/#/story/career-changers), the same technology offers displaced workers a way to earn again before their savings run out.
 
-- **Full coverage** collects 15 articles. Filter by section or editorial stance, or use the yearly chart to see how many positive, mixed and critical stories appeared in each year.
+- **[Perspectives](website/index.html#/perspectives)** brings together reporting across education, employment, technology governance, health, culture and public policy. Each reading path follows a decision that different people have reason to see differently.
+- **Full coverage** collects 23 articles. Filter by section or editorial stance, or use the yearly chart to see how many positive, mixed and critical stories appeared in each year.
 - **[The impact](https://afamousturtle.github.io/synthetic-learning/#/impact)** traces arguments about access, employment and consent back to the articles that raise them. The [timeline](https://afamousturtle.github.io/synthetic-learning/#/timeline) follows the story from the early research in 2033 to the March of Hours in 2045.
 - **[Coverline Conversations](https://afamousturtle.github.io/synthetic-learning/#/interviews)** features four video interviews with a student, an HR director, Cognova’s co-founder and a neuroscientist. Each includes its recording date and a written Q&A.
 

@@ -34,6 +34,171 @@ window.COVERLINE = {
 
   stories: [
     {
+      "id": "oral-exam",
+      "outlet": "synapse",
+      "section": "Science & Health",
+      "tone": "mixed",
+      "date": "2045-06-04",
+      "author": "Tomoko Hirai",
+      "headline": "They both passed. What did the oral exam measure?",
+      "dek": "At a Singapore college, two routes to Portuguese met the same examiner. The revealing moment came when she got the answer wrong on purpose.",
+      "impacts": [
+        "language",
+        "credential"
+      ],
+      "body": [
+        "The examiner asked for directions to a clinic. When the student told her to change trains, she repeated the instructions back with the wrong station. Across the room a second teacher put down his pen. The interesting part was about to begin.",
+        "Harbour College invited adult learners of Portuguese to sit the same oral assessment on 31 May. Some had taken evening classes. Others had completed a Cognova language pack and its Certified test. The assessors saw candidate numbers. They were asked to score whether a listener could get to the clinic, including after a misunderstanding.",
+        "One candidate drew a junction in the air and gave the directions again in simpler words. Another asked the examiner to name the stop she was standing at. Both repairs worked. One assessor gave extra credit for the second strategy; his colleague thought the first answer was equally good. The disagreement was between teachers before it was between learning methods.",
+        "Cognova already tests a pack against specified benchmarks. In the 2040 trial, 19 of 24 volunteers reached conversational proficiency after sleep. Neither result tells a college which conversations matter for its own qualification. A nurse, a tourist and a lecturer can all be proficient at quite different things.",
+        "For the next sitting, teachers want candidates to hear the scoring criteria in advance. They also want a second examiner for disputed cases. That costs money. The trial produced examples of successful conversation; it was too small and self-selected to rank the two routes into the room."
+      ]
+    },
+    {
+      "id": "keep-the-exam",
+      "outlet": "common",
+      "section": "Society",
+      "tone": "positive",
+      "date": "2045-06-05",
+      "author": "Lena Ortiz",
+      "headline": "The students who asked to keep the exam",
+      "dek": "An open oral test gave evening students a way to show the same skill as classmates with a paid credential. The timetable nearly defeated the idea.",
+      "impacts": [
+        "access",
+        "language",
+        "twotier"
+      ],
+      "body": [
+        "Outside Harbour College’s Portuguese oral on 31 May, Lina Pereira was still wearing the shoes she uses on a hotel shift. She had traded a Saturday morning to get there. She wanted the college to keep the exam.",
+        "Pereira speaks Portuguese with her grandmother and has taken evening classes to improve her reading. She has no Cognova certificate. A rule accepting only the commercial credential would make her pay to prove something she could demonstrate in ten minutes. At this sitting she could walk in with her college registration and speak.",
+        "Down the corridor, a student who had paid for a language pack had a different complaint. He had already spent a day in a Studio, gone home for consolidation and passed Certified. A second day off work felt expensive. He would sit again if the college could explain which additional ability it was checking.",
+        "The students found one point of agreement. Both wanted an evening sitting. For one, a common exam opened a door. For the other, the hour on the invitation made the same door hard to reach. A free test at nine on a Saturday can still cost a shift."
+      ]
+    },
+    {
+      "id": "judged-on-potential",
+      "outlet": "northgate",
+      "section": "Opinion",
+      "tone": "critical",
+      "date": "2045-06-06",
+      "author": "Ayesha Rahman",
+      "headline": "Who can afford to be judged on potential?",
+      "dek": "A conversation can reveal what a certificate misses. It can also reveal which candidates already know how an interview works.",
+      "impacts": [
+        "credential",
+        "access",
+        "language"
+      ],
+      "body": [
+        "At Harbour College’s oral assessment on 31 May, a teacher deliberately misunderstood a set of directions. It was a good question: in a hospital corridor, being understood matters more than producing a textbook sentence. I would keep it. I would change what happens to the answer.",
+        "A candidate can correct a stranger politely, ask a clarifying question or simply repeat an instruction more slowly. If an examiner rewards the student who challenges her most confidently, the score starts to reflect who has learned that interrupting a person in authority is allowed. A student who pauses to be respectful may know perfectly well which train to catch.",
+        "The appeal of a purchased credential is that an employer can check an ID. The appeal of a live exam is that a candidate can show something the benchmark overlooked. Handing all discretion to an interview panel trades the price of a SkillPack for a different advantage: coaching, time off and familiarity with the room.",
+        "Publish two passing answers that sound quite different. Pay a second assessor to revisit a borderline recording. Offer the same task in the evening. Then tell us how often the assessors change their minds. Those details would persuade me that this experiment measures more than ease under observation."
+      ]
+    },
+    {
+      "id": "language-hearing",
+      "outlet": "civic",
+      "section": "Policy",
+      "tone": "mixed",
+      "date": "2045-06-03",
+      "author": "Joel Tan",
+      "headline": "Is Portuguese a workplace skill? A hearing tests the limits of the free catalog",
+      "dek": "A nurse, a literacy tutor and a program administrator agree that language matters. They disagree about whose appointment should move.",
+      "impacts": [
+        "access",
+        "accessgap",
+        "language"
+      ],
+      "body": [
+        "At a public hearing on the Foundation Catalog, a nurse asked the panel to imagine a patient who could say that something hurt but could not name the part of the body. Understanding the next sentence, she said, was as much a vocational skill as taking a temperature.",
+        "Language packs are available to paying customers. Eligible adults in the Access Initiative receive one free Foundation Catalog pack a year and its Certified test. That catalog covers literacy and numeracy, digital skills and vocational skills. Calling Portuguese vocational would change who could use a free place.",
+        "An adult literacy tutor supported the nurse and asked what she should tell the learner waiting to read a first employment contract. Cognova reserves 5% of Mirror capacity for the initiative. Adding an item to a catalog does not add an appointment to a clinic. The tutor would support a language pilot if its waiting times were published beside those for literacy.",
+        "A community administrator proposed letting local partners nominate one occupation-specific language course. That might serve nurses quickly. It would also make two people with the same income eligible for different choices depending on their postcode. A migrant advocate asked whether a family carer would qualify under a rule written for employees.",
+        "The panel closed with a request for appointment and waiting-time figures by course. The free catalog was unchanged at the end of the hearing. The unresolved question is who gets to define a basic skill: the purchaser, the learner or the person who must answer the next call at the clinic."
+      ]
+    },
+    {
+      "id": "ordinary-training",
+      "outlet": "ledger",
+      "section": "Business",
+      "tone": "mixed",
+      "date": "2045-05-30",
+      "author": "Daniel Okoro",
+      "headline": "She chose ordinary onboarding. Who covers the next shift?",
+      "dek": "A new analyst takes her employer at its word and asks to learn beside a colleague. The cost lands on the team calendar.",
+      "impacts": [
+        "employer",
+        "time"
+      ],
+      "body": [
+        "On her third morning at a software support desk, a new analyst watched a senior colleague reopen a ticket. The customer had two accounts with almost identical names. This was exactly the sort of exception the company wanted its staff to learn together. It was also the third morning the senior analyst had worked with one hand off the queue.",
+        "The new hire had asked to learn the employer’s systems by shadowing. She was willing to sit the same internal task as colleagues who took an Enterprise pack. What she wanted to keep was the decision over a scan and write session. Her manager accepted. He still had to find coverage for the desk.",
+        "A pack-trained colleague said the Studio day had let him take paid calls sooner. He defended that choice and offered to share his notes. The mentor thought both routes needed supervision: speed with the interface did little to resolve a customer’s conflicting instructions. What changed was the number of teaching hours the team could see on its rota.",
+        "Esther, the HR director at Kestrel Logic, has described an alternative route without penalty in a Coverline interview. This desk’s arrangement illustrates the practical test of such a promise. A manager can count completed tickets from day one, or compare both hires after their training period. Either measure is easy to administer. They reward different decisions."
+      ]
+    },
+    {
+      "id": "infusion-record",
+      "outlet": "clinical",
+      "section": "Science & Health",
+      "tone": "mixed",
+      "date": "2045-05-22",
+      "author": "Miriam Castell",
+      "headline": "When a worker changes jobs, who keeps the infusion count?",
+      "dek": "An occupational-health consultation exposes a gap between a useful medical history and a record an employer has any reason to see.",
+      "impacts": [
+        "tracer",
+        "employer"
+      ],
+      "body": [
+        "The technician could remember the month of his last Studio visit. Counting earlier sessions across two employers took longer. At an occupational-health consultation, the physician drew a line on a blank sheet and asked him to mark each period of retraining. Neither wanted the resulting list sent back to recruitment.",
+        "Each new SkillPack requires a new cycle, including a tracer infusion. In the 2044 study of 143 people who had each received more than sixty infusions, 31% still had detectable tracer months later. Investigators observed no health effects in that cohort. Sixty was an entry condition for that study, not a threshold at which a clinician can diagnose harm.",
+        "A physician has a reason to ask about repeated exposure. A hiring manager asking for the same history could quietly screen out experienced workers on the basis of an uncertain risk. A union representative at the consultation favoured giving the worker a portable record to share with a clinician of their choosing.",
+        "The employer’s safety officer raised a different obligation: how could she plan repeat training responsibly if she could learn nothing about previous sessions? The physician suggested a narrow referral before a new booking, with the employer receiving a scheduling recommendation rather than the worker’s lifetime log. It is a proposal, not a service currently promised by a Cognova certificate."
+      ]
+    },
+    {
+      "id": "second-rehearsal",
+      "outlet": "atrium",
+      "section": "Culture",
+      "tone": "positive",
+      "date": "2045-05-18",
+      "author": "Noor Al-Sayegh",
+      "headline": "After the standing ovation, she came back for a bow lesson",
+      "dek": "An Instant Orchestra player and her teacher hear different things in the same uneven note. Both want a second rehearsal.",
+      "impacts": [
+        "body",
+        "time"
+      ],
+      "body": [
+        "The music stand was empty for the first ten minutes. An adult violinist from the Instant Orchestra was trying to make one sustained note, and every time she reached the tip of the bow her shoulder rose. Her teacher played the note back to her, then asked her to try using half the bow.",
+        "Before March’s concert the player had acquired an orchestral SkillPack. She could follow Beethoven’s Fifth and hear an entry before it arrived. What she could now hear, rather painfully, was the instant her own note started to thin. For the teacher that made a familiar beginner’s lesson unusually precise.",
+        "They disagreed about the concert. The violinist said having eighty people waiting for her was the reason she had picked up the instrument again. The teacher wished the organisers had paid for lessons before putting beginners on stage. An audience can give somebody courage; it can also leave them practising the movements that got them through a public mistake.",
+        "Halfway through the lesson the player stopped herself before the teacher spoke. Her wrist had tightened again. She asked to repeat the passage. The pack had given her a reference sound. The small decision to stop, loosen her grip and try again belonged to the person in the room."
+      ]
+    },
+    {
+      "id": "consent-day-twenty",
+      "outlet": "clinical",
+      "section": "Science & Health",
+      "tone": "critical",
+      "date": "2044-11-12",
+      "author": "Miriam Castell",
+      "headline": "Consent on day one. Consent on day twenty?",
+      "dek": "A gallery discussion revisits the approval of Tabula and asks who could have called time while the work was underway.",
+      "impacts": [
+        "platform",
+        "mirror"
+      ],
+      "body": [
+        "At a discussion after Tabula, an independent software developer asked what another artist would have to submit to get the same decision. Mara Velasco had commissioned an inverse SkillPack, challenged its rejection for four months and won conditional approval. A small developer could follow her technical work. Following her public campaign would take a different sort of budget.",
+        "A clinical supervisor in the audience wanted the review to be demanding. Removing abilities over a series of public sessions is a different intervention from adding a specified skill. Cognova required a medical waiver, clinical supervision and preservation of spoken language and basic self-care. Those conditions made continued conversation possible. They left an important practical question: who initiates that conversation when everyone is waiting for the show to go on?",
+        "An audience member suggested that a simple request to stop should end a session. The developer agreed, then asked who would hear a quiet request in a busy gallery. A private check-in before each session would give a participant room to speak, but would also give the supervisor considerable power to interpret hesitation.",
+        "Restoration from Vault returned Velasco to her earlier state and erased her memory of the intervening month. Her later account therefore cannot settle what every day of the performance felt like. A published review procedure could give the next developer a fairer hearing. The clinician still needs a way to listen to the person who wakes up inside the approved work."
+      ]
+    },
+    {
       id: 'march-of-hours', outlet: 'common', section: 'Society', tone: 'critical', date: '2045-06-07', author: 'Lena Ortiz',
       headline: '“Already enough”: thousands march to a Cognova Studio carrying the hours they spent learning',
       dek: 'The slow-learning movement’s March of Hours answered Cognova’s slogan with handmade signs, each naming a skill and the time it took.',
@@ -311,3 +476,190 @@ window.COVERLINE = {
     ['Non-users', 'The choice to learn slowly.', 'Credential inflation raises the bar for everyone.']
   ]
 };
+
+window.COVERLINE.perspectives = [
+  {
+    "id": "education",
+    "label": "Education",
+    "question": "If both students pass, what should an exam measure?",
+    "intro": "On 31 May, Harbour College put evening students and SkillPack learners through the same Portuguese oral. Three publications followed the examiner, the students and the people deciding what counts as a good answer.",
+    "fact": "Certified tests a specified skill after sleep consolidation. A college still chooses what its own qualification measures.",
+    "stories": [
+      [
+        "oral-exam",
+        "The examiner",
+        "Two successful answers expose a disagreement about the scoring rule."
+      ],
+      [
+        "keep-the-exam",
+        "The students",
+        "An open exam gives an evening student a route around a paid credential; a pack holder questions the second day off."
+      ],
+      [
+        "judged-on-potential",
+        "The columnist",
+        "A live conversation can reward social confidence as readily as language ability."
+      ],
+      [
+        "first-human-trial",
+        "The original evidence",
+        "The early trial measured conversational proficiency. Read what its 19 successful results actually establish."
+      ]
+    ],
+    "interview": [
+      "sarah",
+      "Would students still need exams?"
+    ]
+  },
+  {
+    "id": "employment",
+    "label": "Employment",
+    "question": "Who gets to choose the faster route into work?",
+    "intro": "Follow the money from a closed factory to a job advertisement and then into the first week on the job. A week saved means something different to the worker paying rent and the manager staffing a shift.",
+    "fact": "Enterprise packs can cover an employer’s own procedures. Experience and judgment still develop on the job.",
+    "stories": [
+      [
+        "career-changers",
+        "The displaced worker",
+        "A shorter transition can preserve a household’s savings. An employer-funded pack may come with a retention clause."
+      ],
+      [
+        "credential-inflation",
+        "The applicant",
+        "When certificates become common, employers can raise the entry threshold for the same job."
+      ],
+      [
+        "enterprise-onboarding",
+        "The employer",
+        "New hires learn the systems faster, freeing mentors to teach judgment."
+      ],
+      [
+        "ordinary-training",
+        "The colleague covering the desk",
+        "A genuine opt-out depends on how managers budget mentoring and measure performance."
+      ]
+    ],
+    "interview": [
+      "esther",
+      "Can employees opt out?"
+    ]
+  },
+  {
+    "id": "governance",
+    "label": "Technology & governance",
+    "question": "Who gets to approve a change to someone’s brain?",
+    "intro": "A marketplace promises independent invention. An artist’s inverse SkillPack puts that promise through four months of review. A clinical supervisor then has to live with what approval means.",
+    "fact": "Cognova reviews third-party packs and sells its own in the same store. Velasco’s inverse pack required a waiver, supervision and preserved speech and self-care.",
+    "stories": [
+      [
+        "marketplace-opens",
+        "The developer",
+        "Review can protect customers while giving one company power over its competitors."
+      ],
+      [
+        "tabula",
+        "The artist",
+        "Velasco challenged a rejection to make a work she could later know only through footage."
+      ],
+      [
+        "consent-day-twenty",
+        "The clinical supervisor",
+        "A fair approval process still leaves the question of consent during the performance."
+      ],
+      [
+        "mirror-debate",
+        "The bioethicist",
+        "Testing a change on an activated Mirror raises the question of whose interests review should protect."
+      ]
+    ],
+    "interview": null
+  },
+  {
+    "id": "health",
+    "label": "Science & health",
+    "question": "What changes after the sixtieth infusion?",
+    "intro": "The first trial asked whether a skill could be written at all. Years later, repeated sessions turned a clinical question into a workplace privacy decision.",
+    "fact": "A fresh cycle starts with a fresh infusion. The tracer study sampled 143 users with more than 60 infusions; researchers observed no health effects in that cohort.",
+    "stories": [
+      [
+        "first-human-trial",
+        "The trial team",
+        "Nineteen volunteers reached conversational proficiency after sleep. The group was small and follow-up questions remained."
+      ],
+      [
+        "tracer-retention",
+        "The follow-up researchers",
+        "Detectable material in frequent users complicates early expectations about clearance."
+      ],
+      [
+        "infusion-record",
+        "The worker and the clinician",
+        "A portable history could improve care. The same record in a hiring file could harm a worker."
+      ]
+    ],
+    "interview": [
+      "alice",
+      "What could the model miss?"
+    ]
+  },
+  {
+    "id": "culture",
+    "label": "Culture & identity",
+    "question": "What belongs to the musician who put in the hours?",
+    "intro": "The orchestra’s first concert drew a standing ovation. A violin lesson and a march give two different accounts of why the years spent practising still matter.",
+    "fact": "A SkillPack can convey musical understanding. Muscles, reflexes and stamina remain to be trained.",
+    "stories": [
+      [
+        "instant-orchestra",
+        "The audience",
+        "Eighty first-time players knew the score; the concert exposed the distance between understanding and execution."
+      ],
+      [
+        "second-rehearsal",
+        "The player and the teacher",
+        "The player values a new way into practice. Her teacher questions putting a public performance first."
+      ],
+      [
+        "march-of-hours",
+        "The marchers",
+        "The cellist’s placard treats hours of practice as something worth keeping."
+      ],
+      [
+        "machine-taught",
+        "The people behind the model",
+        "If abilities come from a model, who gets credit for the work that taught it?"
+      ]
+    ],
+    "interview": null
+  },
+  {
+    "id": "policy",
+    "label": "Public policy & migration",
+    "question": "Who decides which skills count as basic?",
+    "intro": "A nurse’s first conversation in Lisbon, a free-course catalog and a public hearing trace the same question from a border desk to a budget decision.",
+    "fact": "Eligible adults receive one Foundation Catalog pack a year and the Certified test. The initiative reserves 5% of Mirror capacity.",
+    "stories": [
+      [
+        "language-before-landing",
+        "The newcomer",
+        "Portuguese made it possible to speak for herself on arrival. Language packs still cost money."
+      ],
+      [
+        "access-year-one",
+        "The program",
+        "Free literacy, numeracy, digital and vocational training opens doors within a limited allocation."
+      ],
+      [
+        "language-hearing",
+        "The public hearing",
+        "A nurse wants languages included. A literacy tutor asks what happens to the people already waiting."
+      ],
+      [
+        "career-changers",
+        "The worker changing fields",
+        "A free foundation course and an affordable professional qualification meet different needs."
+      ]
+    ],
+    "interview": null
+  }
+];

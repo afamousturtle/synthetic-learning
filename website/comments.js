@@ -97,3 +97,46 @@ const storyComments = {
     ['june',18,"And ask all 24 to come back in a year. I'd be curious what stuck for someone who never got a chance to use the language.",'mei']
   ]
 };
+
+Object.assign(storyComments, {
+  'oral-exam': [
+    ['luz',18,"The examiner getting the station wrong feels much closer to an actual conversation than anything on my last test."],
+    ['lim',11,"I'd give both answers credit. Did the listener get to the clinic? That was the question."],
+    ['mei',7,"In my ward I'd want the nurse to check what the patient understood. Same answer, different stakes.",'lim']
+  ],
+  'keep-the-exam': [
+    ['ruth',29,"Lina swapping a shift for an exam everyone calls free is the bit that stuck with me."],
+    ['dev',12,"If the college accepts neither my certificate nor my word, at least tell me what extra thing you're testing."],
+    ['tea',8,"An evening sitting might help both groups more than arguing over who deserves an exemption.",'dev']
+  ],
+  'judged-on-potential': [
+    ['amal',23,"I used to wait for teachers to finish speaking. It took me years to learn that some of them were waiting for me to interrupt."],
+    ['des',12,"I interview for a public-facing job. Confidence sometimes is part of the work. I'd want to see the school explain when it actually matters."],
+    ['june',5,"Two different passing answers would do more for my students than the usual list of tips."]
+  ],
+  'ordinary-training': [
+    ['nate',21,"We call shadowing free and then wonder why the person doing the teaching misses their targets."],
+    ['des',16,"Count the tickets again after probation. The slow hire might be the one who stops us reopening them."],
+    ['ruth',6,"And give the mentor some credit in the meantime.",'des']
+  ],
+  'infusion-record': [
+    ['mei',25,"The distinction between a study entry condition and a safety threshold matters. I can see sixty turning into an HR rule overnight."],
+    ['bike',9,"Who pays for the referral if somebody's last employer booked most of those sessions?"],
+    ['amal',15,"My physician can ask about old appointments. My line manager can have the date I'm cleared to return."]
+  ],
+  'second-rehearsal': [
+    ['bass',27,"I recognised that shoulder immediately. Half a bow is a good lesson at any level."],
+    ['flora',14,"Would she have booked the lesson without that slightly disastrous concert? Sounds like the audience gave her something too."],
+    ['ben',7,"I'd have put some of the crowdfunding into a teacher from day one. Both things can be worth paying for.",'flora']
+  ],
+  'consent-day-twenty': [
+    ['knit',18,"It's easier to say stop when there isn't a gallery full of people staring at you."],
+    ['dev',10,"As a developer I'd want to see what the first review got wrong. As a participant I'd want to speak to the clinician alone."],
+    ['june',6,"The person who knows least about that month afterwards is the person whose agreement mattered most."]
+  ],
+  'language-hearing': [
+    ['luz',31,"Ask the patient who's trying to describe pain whether language is a workplace skill."],
+    ['lim',17,"Our literacy group could support adding a language and still ask the centre to publish its queue. Those are compatible requests."],
+    ['ruth',12,"Glad someone asked about family carers. You can spend all day translating at appointments without a job title."]
+  ]
+});
