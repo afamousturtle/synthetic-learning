@@ -105,19 +105,19 @@ Object.assign(storyComments, {
     ['mei',7,"In my ward I'd want the nurse to check what the patient understood. Same answer, different stakes.",'lim']
   ],
   'keep-the-exam': [
-    ['ruth',29,"Lina swapping a shift for an exam everyone calls free is the bit that stuck with me."],
-    ['dev',12,"If the college accepts neither my certificate nor my word, at least tell me what extra thing you're testing."],
-    ['tea',8,"An evening sitting might help both groups more than arguing over who deserves an exemption.",'dev']
+    ["ruth", 29, "I went to one of these with a benefits letter. I knew how to upload it. I wanted someone to tell me if it was safe to hit send."],
+    ["dev", 12, "Six people in a room and a waiting list outside is a real decision, though. Did anyone ask if the two groups could share the week?"],
+    ["tea", 8, "Farid missing half the term sounds like my shift pattern. I’d take the appointment too."]
   ],
   'judged-on-potential': [
-    ['amal',23,"I used to wait for teachers to finish speaking. It took me years to learn that some of them were waiting for me to interrupt."],
-    ['des',12,"I interview for a public-facing job. Confidence sometimes is part of the work. I'd want to see the school explain when it actually matters."],
-    ['june',5,"Two different passing answers would do more for my students than the usual list of tips."]
+    ["amal", 23, "My tutor signed for the whole hour even when I spent half of it on the bus getting there. Funny thing to treat as hard evidence."],
+    ["des", 12, "One good afternoon with a partner is still just one afternoon. I can see why the chair wanted something longer."],
+    ["june", 5, "They already got into the workshop. Why not give the travel money to whoever needs it most?"]
   ],
   'ordinary-training': [
-    ['nate',21,"We call shadowing free and then wonder why the person doing the teaching misses their targets."],
-    ['des',16,"Count the tickets again after probation. The slow hire might be the one who stops us reopening them."],
-    ['ruth',6,"And give the mentor some credit in the meantime.",'des']
+    ["nate", 21, "Anyone who has tried to teach with a radio going off knows who was paying for this before."],
+    ["des", 16, "What happens on the shift the vessel actually is late? Hope they keep that in the log too."],
+    ["ruth", 6, "I like that relief kicks in for the new pack users too. Everybody needs help on their first diversion."]
   ],
   'infusion-record': [
     ['mei',25,"The distinction between a study entry condition and a safety threshold matters. I can see sixty turning into an HR rule overnight."],
@@ -125,14 +125,14 @@ Object.assign(storyComments, {
     ['amal',15,"My physician can ask about old appointments. My line manager can have the date I'm cleared to return."]
   ],
   'second-rehearsal': [
-    ['bass',27,"I recognised that shoulder immediately. Half a bow is a good lesson at any level."],
-    ['flora',14,"Would she have booked the lesson without that slightly disastrous concert? Sounds like the audience gave her something too."],
-    ['ben',7,"I'd have put some of the crowdfunding into a teacher from day one. Both things can be worth paying for.",'flora']
+    ["bass", 27, "The bit about the thumb! My teacher could hear me gripping before I could feel it."],
+    ["flora", 14, "I’d buy another violin. A perfectly taught lesson is still no use to the kid waiting for a loan."],
+    ["ben", 7, "Our library lets two people split the first lesson. It gets another case off the shelf and they can listen to each other.", "flora"]
   ],
   'consent-day-twenty': [
-    ['knit',18,"It's easier to say stop when there isn't a gallery full of people staring at you."],
-    ['dev',10,"As a developer I'd want to see what the first review got wrong. As a participant I'd want to speak to the clinician alone."],
-    ['june',6,"The person who knows least about that month afterwards is the person whose agreement mattered most."]
+    ["knit", 18, "The night shift detail matters. Our staff line closes just as I clock in."],
+    ["dev", 10, "Our rota lists training by name. You can strip a reason out of the email and still give it away on the wall."],
+    ["june", 6, "Glad the clerk actually made the call. Both desks could have ticked a box saying staff can withdraw."]
   ],
   'language-hearing': [
     ['luz',31,"Ask the patient who's trying to describe pain whether language is a workplace skill."],

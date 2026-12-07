@@ -1,7 +1,7 @@
 const D = window.COVERLINE;
 const view = document.getElementById('view');
 const byId = Object.fromEntries(D.stories.map(s => [s.id, s]));
-const stories = [...D.stories].sort((a, b) => b.date.localeCompare(a.date));
+const stories = D.stories.filter(s => !s.archived).sort((a, b) => b.date.localeCompare(a.date));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const TONES = {positive: 'Positive', mixed: 'Mixed', critical: 'Critical'};
 const PALETTE = {
@@ -27,13 +27,13 @@ const tone = t => `<span class="tone tone-${t}">${TONES[t]}</span>`;
 function seed(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 const photoCaptions = {
   "oral-exam": "An examiner introduces a misunderstanding into the Portuguese oral at Harbour College.",
-  "keep-the-exam": "Students talk outside the examination room after the common oral.",
-  "judged-on-potential": "Candidates prepare to speak in front of the assessment panel.",
+  "keep-the-exam": "Two Eastbank students leave the adult school after the final Thursday class.",
+  "judged-on-potential": "Trustees discuss the Bell Street mathematics bursary applications.",
   "language-hearing": "A nurse speaks at a public hearing on the Foundation Catalog.",
-  "ordinary-training": "A new analyst shadows an experienced colleague at a support desk.",
+  "ordinary-training": "South Basin dispatchers review the scheduling desk’s workload.",
   "infusion-record": "A technician discusses previous training appointments with an occupational-health physician.",
-  "second-rehearsal": "An adult violinist returns to the rehearsal room for a bow lesson.",
-  "consent-day-twenty": "A gallery discussion revisits clinical oversight during Tabula.",
+  "second-rehearsal": "A volunteer teacher helps a borrower with his bow at Elm Street instrument library.",
+  "consent-day-twenty": "At West Quay Hospital’s staff forum, a ward clerk describes the booking drill.",
 
   "first-studio": "Visitors see the Sync scanner at the opening of Cognova’s first Studio in Singapore.",
   "mirror-hardware": "A Mirror bay in Cognova Core. The hardware remains in place when a customer’s wiring map is erased.",
@@ -132,68 +132,58 @@ function feedList() {
   const list = stories.filter(s => (filter.section === 'All' || s.section === filter.section) && (filter.tone === 'All' || s.tone === filter.tone));
   return list.length ? list.map(s => card(s)).join('') : '<li class="empty">No stories match these filters.</li>';
 }
-function perspectiveIndex() {
-  return `<section class="perspectives wrap"><h2 class="section-title">Perspectives</h2>
-    <div class="perspective-grid">${D.perspectives.map(p => `<a href="#/perspectives/${p.id}"><span class="kicker">${esc(p.label)}</span><h3>${esc(p.question)}</h3></a>`).join('')}</div></section>`;
+function perspectiveIndex(heading = 'Criticism') {
+  return `<section class="perspectives wrap"><h2 class="section-title">${esc(heading)}</h2>
+    <div class="perspective-grid">${D.perspectives.map(p => `<a href="#/perspectives/${p.id}"><div><span class="kicker">${esc(p.label)}</span><h3>${esc(p.title)}</h3></div>${storyPhoto(p.cover, true)}</a>`).join('')}</div></section>`;
 }
 function renderPerspectives(id) {
   if (!id) { view.innerHTML = perspectiveIndex(); return 'Perspectives'; }
   const p = D.perspectives.find(item => item.id === id);
   if (!p) return renderMissing();
-  const [first] = p.stories;
   const iv = p.interview && D.interviews.find(i => i.id === p.interview[0]);
-  view.innerHTML = `<article class="wrap-narrow perspective-detail">
-    <a class="back" href="#/perspectives">← All perspectives</a>
-    <p class="kicker">${esc(p.label)}</p><h1>${esc(p.question)}</h1><p class="story-dek">${esc(p.intro)}</p>
-    <figure>${captionedPhoto(first[0])}</figure>
-    <p class="perspective-fact">${esc(p.fact)}</p>
-    <ol>${p.stories.map(([id, role, reason]) => { const story = byId[id]; return `<li><p class="meta">${outlet(story.outlet)}<span>${esc(role)}</span></p><h2><a href="#/story/${id}">${esc(story.headline)}</a></h2><p>${esc(reason)}</p></li>`; }).join('')}</ol>
-    ${iv ? `<a class="more" href="#/interviews/${iv.id}">Interview · ${esc(iv.name)}: ${esc(p.interview[1])} →</a>` : ''}
+  view.innerHTML = `<article class="wrap section-front">
+    <header class="section-banner"><p>${esc(p.label)}</p><span>The Synthetic Learning Issue</span></header>
+    <div class="section-layout">
+      <div class="section-main">
+        <div class="section-lead">
+          <header><p class="section-credit">Editorial <span>Coverline</span></p>
+            <h1>${esc(p.title)}</h1><p class="section-summary">${esc(p.intro)}</p>
+            <p class="section-byline">By the Coverline editors · June 2045</p>
+          </header>
+          <figure>${captionedPhoto(p.cover)}</figure>
+        </div>
+        <section class="section-essay"><h2>The editors’ view</h2><p>${esc(p.argument)}</p><p>${esc(p.assessment)}</p></section>
+      </div>
+      <aside class="section-sources"><h2>Reporting</h2><ol>${p.stories.map(([id]) => { const story = byId[id]; return `<li><p class="meta">${outlet(story.outlet)}</p><h3><a href="#/story/${id}">${esc(story.headline)}</a></h3><small>${fullDate(story.date)}</small></li>`; }).join('')}</ol>
+        ${iv ? `<a class="more" href="#/interviews/${iv.id}">Interview · ${esc(iv.name)} →</a>` : ''}
+      </aside>
+    </div>
   </article>`;
   return p.label + ' · Perspectives';
 }
 function storyPerspectives(id) {
   const links = D.perspectives.filter(p => p.stories.some(([key]) => key === id));
-  return links.length ? `<aside class="story-perspectives"><p class="label">Read across perspectives</p>${links.map(p => `<a href="#/perspectives/${p.id}">${esc(p.question)} →</a>`).join('')}</aside>` : '';
+  return links.length ? `<aside class="story-perspectives"><p class="label">Read across perspectives</p>${links.map(p => `<a href="#/perspectives/${p.id}">${esc(p.title)} →</a>`).join('')}</aside>` : '';
 }
 
 function renderFeed() {
-  const [lead, ...rest] = stories;
-  const gains = Object.entries(D.impacts).filter(([, v]) => v.kind === 'gain');
-  const harms = Object.entries(D.impacts).filter(([, v]) => v.kind === 'harm');
   view.innerHTML = `
-  <section class="topic wrap">
-    <p class="kicker">Full coverage</p>
-    <h1>Cognova &amp; Synthetic Learning</h1>
-    <p class="topic-dek">A Singapore company now writes new skills directly into the human brain. Here is how business, science, culture and the technology’s critics are responding.</p>
-    <p class="topic-meta"><span>${stories.length} stories</span><span>${Object.keys(D.outlets).length} publications</span><span>Updated ${fullDate(D.today)}</span><a href="${D.companySite}" target="_blank" rel="noopener">Cognova’s website ↗</a></p>
-  </section>
-  <section class="pulse wrap">
-    <div class="pulse-tone"><p class="label">How the press sees it</p>${toneBar()}${yearlyToneChart()}</div>
-    <div class="pulse-sheet">
-      <div><p class="label gain">Gains</p><ul>${gains.map(([k, v]) => `<li><a href="#/impact/${k}">${esc(v.label)}</a></li>`).join('')}</ul></div>
-      <div><p class="label harm">Harms</p><ul>${harms.map(([k, v]) => `<li><a href="#/impact/${k}">${esc(v.label)}</a></li>`).join('')}</ul></div>
-      <a class="pulse-link" href="#/impact">Is Synthetic Learning good for society? <span>Read the analysis →</span></a>
-    </div>
-  </section>
-  ${perspectiveIndex()}
-  <section class="lead wrap">
-    ${card(lead, 'lead')}
-    <div class="lead-side"><p class="label">Latest</p>${rest.slice(0, 4).map(s => card(s, 'side')).join('')}</div>
-  </section>
-  <section class="feed wrap">
-    <div class="feed-main">
-      <div class="feed-head"><h2 class="section-title">All coverage</h2>
+    <header class="wrap front-edition">
+      <p class="kicker">The Synthetic Learning Issue · June 2045</p>
+      <h1>Skills can now be bought. <span>The benefits and risks fall unevenly across society.</span></h1>
+      <p>Cognova writes skills directly into the brain.</p>
+    </header>
+    ${perspectiveIndex('In this issue')}`;
+  return 'Coverline';
+}
+
+function renderArchive() {
+  view.innerHTML = `<section class="wrap-narrow perspective-detail"><h1>All coverage</h1>
+      <div class="feed-head">
         <div class="chips" role="group" aria-label="Section">${['All', ...D.sections].map(x => `<button type="button" data-section="${esc(x)}" aria-pressed="${filter.section === x}">${esc(x)}</button>`).join('')}</div>
         <div class="chips tones" role="group" aria-label="Tone">${['All', 'positive', 'mixed', 'critical'].map(x => `<button type="button" data-tone="${x}" aria-pressed="${filter.tone === x}">${x === 'All' ? 'All views' : TONES[x]}</button>`).join('')}</div>
       </div>
       <ol class="list" id="list">${feedList()}</ol>
-    </div>
-    <aside class="rail">
-      <div class="rail-box"><p class="label">Timeline</p><ol class="mini-time">${D.timeline.map(([y, t]) => `<li><b>${y}</b>${esc(t)}</li>`).join('')}</ol><a class="more" href="#/timeline">Full timeline →</a></div>
-      <div class="rail-box dark"><p class="label">Coverline Conversations</p><h3>${D.interviews.length} interviews on living with Synthetic Learning</h3><ul class="rail-people">${D.interviews.map(i => `<li><b>${esc(i.role)}</b>${esc(i.name)}</li>`).join('')}</ul><a class="more" href="#/interviews">Watch →</a></div>
-      <div class="rail-box"><p class="label">Sources in this coverage</p><ul class="rail-outlets">${Object.keys(D.outlets).map(k => `<li>${outlet(k)}<small>${esc(D.outlets[k].about)}</small></li>`).join('')}</ul></div>
-    </aside>
   </section>`;
   view.querySelectorAll('[data-section],[data-tone]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.section) filter.section = b.dataset.section; else filter.tone = b.dataset.tone;
@@ -251,7 +241,7 @@ function renderStory(id) {
   const iv = s.interview && D.interviews.find(i => i.id === s.interview);
   view.innerHTML = `
   <article class="story outlet-${D.outlets[s.outlet].style}">
-    <div class="story-top wrap-narrow"><a class="back" href="#/">← Full coverage</a></div>
+    <div class="story-top wrap-narrow"><a class="back" href="#/coverage">← All stories</a></div>
     <header class="story-head wrap-narrow">
       <p class="story-source">${outlet(s.outlet, 'om-lg')}<span>${esc(D.outlets[s.outlet].about)}</span></p>
       <p class="kicker">${esc(s.section)}</p>
@@ -283,12 +273,13 @@ function renderImpact() {
   <article class="explainer">
     <header class="wrap-narrow ex-head">
       <p class="kicker">Coverline Explainer</p>
-      <h1>Is Synthetic Learning good for society?</h1>
+      <h1>Synthetic Learning shifts the cost of opportunity</h1>
       <p class="story-dek">Six years after Cognova was founded, the benefits are measurable in time. The costs are harder to count. Here is what the reporting shows.</p>
       <p class="byline">By <b>the Coverline desk</b><span>Updated ${fullDate(D.today)}</span></p>
     </header>
     <div class="wrap-narrow ex-body">
       <p class="lede">In 2040, twenty-four volunteers took part in the first human trial. Today Synthetic Learning is a commercial service, with Studios, a Marketplace of SkillPacks, enterprise contracts and a public-benefit programme. Its supporters say it frees human potential from time, money and geography. Its critics say it moves those limits somewhere else. Both are partly right.</p>
+      <h2>How the press sees it</h2>${toneBar()}${yearlyToneChart()}
       <h2>The balance sheet</h2>
     </div>
     <div class="wrap sheet">
@@ -296,7 +287,7 @@ function renderImpact() {
       <section class="sheet-col harm"><p class="sheet-label">Harms</p>${block('harm')}</section>
     </div>
     <div class="wrap-narrow ex-body">
-      <h2>Five open questions</h2>
+      <h2>Where the evidence is contested</h2>
       <p>These are not settled by the evidence so far. For each, here is what is known, what is disputed, and what Cognova says.</p>
     </div>
     <div class="wrap questions">${D.questions.map((q, i) => `
@@ -318,15 +309,13 @@ function renderImpact() {
         <li><b>One at a time.</b> Each new skill needs a new scan, a new infusion and a new day in a Studio.</li>
       </ul>
       <h2>The balance so far</h2>
-      <p>The gains are concrete and immediate: years of study compressed into weeks, a route between industries for displaced workers, languages learned before a move, and, through the Access Initiative, free skills for adults who could never otherwise have afforded them.</p>
+      <p>The gains are concrete and immediate: years of study compressed into days, a route between industries for displaced workers, languages learned before a move, and, through the Access Initiative, free skills for adults who could never otherwise have afforded them.</p>
       <p>The harms are slower and structural. They arrive through the job market rather than the clinic: employers expecting more, a catalogue divided by income, and companies that choose what their staff learn. None of them shows up in a Certified test.</p>
       <p>The open questions are the hardest to weigh, because the evidence to settle them does not yet exist: whether the Mirror experiences anything, what retained tracers do over decades, and who should decide what may be learned. None has slowed adoption. All of them will shape how the technology is regulated.</p>
-      <h2>How the press sees it</h2>
-      ${toneBar()}
       <p class="source-note">Based on the ${stories.length} stories in Coverline’s full coverage of Cognova and Synthetic Learning.</p>
     </div>
   </article>`;
-  return 'Is Synthetic Learning good for society?';
+  return 'Synthetic Learning shifts the cost of opportunity';
 }
 
 function renderInterviews() {
@@ -374,13 +363,18 @@ function route() {
   const page = parts[0] || 'feed';
   let title, focus = null;
   if (page === 'story') title = renderStory(parts[1]);
+  else if (page === 'coverage') title = renderArchive();
   else if (page === 'impact') { title = renderImpact(); focus = parts[1]; }
   else if (page === 'perspectives') title = renderPerspectives(parts[1]);
   else if (page === 'interviews') title = renderInterviews();
   else if (page === 'timeline') title = renderTimeline();
   else title = renderFeed();
+  document.querySelectorAll('[data-sector]').forEach(a => {
+    if (page === 'perspectives' && a.dataset.sector === parts[1]) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
   document.title = `${title} · Coverline`;
-  document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === (page === 'story' ? 'feed' : page) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === (page === 'story' ? 'coverage' : page) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const interviewTarget = page === 'interviews' && parts[1] && document.getElementById('iv-' + parts[1]);
   if (interviewTarget) { interviewTarget.scrollIntoView({block:'start',behavior:'instant'}); return; }
   const target = focus && document.getElementById(`i-${focus}`);

@@ -7,3 +7,16 @@ document.getElementById('theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('coverline-theme', root.dataset.theme); } catch {}
 });
+
+
+const sectionsNav = document.querySelector('.mast-nav');
+const homePrefix = sectionsNav.querySelector('[data-nav="feed"]').getAttribute('href').split('#')[0];
+const sectorLinks = document.createDocumentFragment();
+for (const sector of window.COVERLINE.perspectives) {
+  const link = document.createElement('a');
+  link.href = homePrefix + '#/perspectives/' + sector.id;
+  link.dataset.sector = sector.id;
+  link.textContent = sector.label;
+  sectorLinks.append(link);
+}
+sectionsNav.querySelector('[data-nav="perspectives"]').replaceWith(sectorLinks);
