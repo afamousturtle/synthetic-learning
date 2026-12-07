@@ -37,10 +37,10 @@ const photoCaptions = {
 
   "first-studio": "Visitors see the Sync scanner at the opening of Cognova’s first Studio in Singapore.",
   "mirror-hardware": "A Mirror bay in Cognova Core. The hardware remains in place when a customer’s wiring map is erased.",
-  "marketplace-screen": "The Marketplace in Cognova Learn. Cognova reviews third-party SkillPacks before listing them.",
-  "cert-python": "Sample Cognova Certified credential from Learn. Maya Tan’s Python Programming certificate records the skill, benchmark score and certificate ID.",
-  "cert-mandarin": "Sample language credential from Cognova Learn. Maya Tan’s Mandarin certificate was issued on 6 February 2045.",
-  "cert-digital": "Sample Foundation Catalog credential from Cognova Learn. Maya Tan’s Digital Skills certificate shows what a learner receives after passing the test.",
+  "marketplace-screen": "The Marketplace lists 145 SkillPacks, including packs from third-party publishers such as Kestrel Learning. Cognova reviews each one before listing it.",
+  "cert-python": "A Cognova Certified verification record. An employer opening Maya Tan’s shared link sees her Python Programming score, test date and Studio, but never her wiring map.",
+  "cert-mandarin": "Maya Tan’s Mandarin credential in Cognova Learn, issued on 6 February 2045. Its Verified status is checked live against Cognova’s records.",
+  "cert-digital": "A Foundation Catalog credential in Cognova Learn. Maya Tan’s Digital Skills credential is what a learner receives after passing the Certified test.",
   "march-of-hours": "A cellist plays beside a “Cello, 9,000 hours” placard outside the Singapore Studio.",
   "enterprise-onboarding": "At Kestrel Logic, a new analyst explains why a customer ticket merits a second look.",
   "access-year-one": "Wei Chen, Samuel Adeyemi and Arjun Rao with community partners at the first anniversary of the Access Initiative.",
@@ -67,9 +67,12 @@ const photosAfterParagraph = {
   'mirror-debate': {2: 'mirror-hardware'},
   'marketplace-opens': {2: 'marketplace-screen'}
 };
+// Screenshots of Cognova Learn are JPEG; the photography is WebP.
+const SCREENSHOTS = new Set(['cert-python', 'cert-mandarin', 'cert-digital', 'marketplace-screen']);
 function storyPhoto(id, small = false) {
   const suffix = small ? '-small' : '';
-  return `<img class="art story-photo" src="media/editorial/${id}${suffix}.webp" alt="${small ? '' : esc(photoCaptions[id])}" decoding="async">`;
+  const ext = SCREENSHOTS.has(id) ? 'jpg' : 'webp';
+  return `<img class="art story-photo" src="media/editorial/${id}${suffix}.${ext}" alt="${small ? '' : esc(photoCaptions[id])}" decoding="async">`;
 }
 function captionedPhoto(id) {
   return storyPhoto(id) + `<figcaption class="press-caption">${esc(photoCaptions[id])}</figcaption>`;
@@ -166,15 +169,73 @@ function storyPerspectives(id) {
   return links.length ? `<aside class="story-perspectives"><p class="label">Read across perspectives</p>${links.map(p => `<a href="#/perspectives/${p.id}">${esc(p.title)} →</a>`).join('')}</aside>` : '';
 }
 
+/* The front page doubles as the issue's table of contents. */
+const CRITIQUES = ['mirror-debate', 'tracer-retention', 'machine-taught', 'marketplace-opens', 'credential-inflation'];
+const ART = ['tabula', 'instant-orchestra', 'march-of-hours'];
+const TIMELINE_ERAS = [
+  ['The science', '2033', '2037', 'Four discoveries make it possible to read and rewrite how a brain is wired.'],
+  ['The company', '2039', '2042', 'Cognova turns the research into a clinical procedure and a business.'],
+  ['The reaction', '2043', '2045', 'Skills go on sale, and critics, regulators and artists respond.']
+];
+const sectionHead = (title, href, more) => `<header class="fp-head"><h2 class="section-title">${esc(title)}</h2>${href ? `<a class="more" href="${href}">${esc(more)} →</a>` : ''}</header>`;
+function artCard(s) {
+  return `<a class="fp-art" href="#/story/${s.id}"><figure>${storyPhoto(s.id, true)}</figure><p class="meta">${outlet(s.outlet)}<span>${when(s.date)}</span></p><h3>${esc(s.headline)}</h3><p class="dek">${esc(s.dek)}</p></a>`;
+}
+function interviewCard(i) {
+  return `<a class="fp-iv" href="#/interviews/${i.id}"><div class="fp-iv-frame"><video muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"><source src="interviews/${i.file}#t=4" type="video/mp4"></video><span class="fp-play" aria-hidden="true">▶</span></div><p class="kicker">${esc(i.role)}</p><h3>${esc(i.name)}</h3><p>${esc(i.headline)}</p><small>Recorded ${fullDate(i.recorded)}</small></a>`;
+}
 function renderFeed() {
+  const lead = byId['march-of-hours'];
+  const side = ['career-changers', 'access-year-one', 'tracer-retention'].map(id => byId[id]);
+  const gains = Object.values(D.impacts).filter(v => v.kind === 'gain');
+  const harms = Object.values(D.impacts).filter(v => v.kind === 'harm');
   view.innerHTML = `
     <header class="wrap front-edition">
       <p class="kicker">The Synthetic Learning Issue · June 2045</p>
       <h1>Skills can now be bought. <span>The benefits and risks fall unevenly across society.</span></h1>
-      <p>Cognova writes skills directly into the brain.</p>
     </header>
-    ${perspectiveIndex('In this issue')}`;
+    <section class="wrap lead">
+      ${card(lead, 'lead')}
+      <div class="lead-side">${side.map(s => card(s, 'side')).join('')}</div>
+    </section>
+    <section class="wrap fp-block">
+      ${sectionHead('The story so far', '#/timeline', 'Full timeline')}
+      <div class="fp-timeline">${TIMELINE_ERAS.map(([title, from, to, note]) => `<section class="fp-era">
+        <p class="fp-era-head"><span>${from}–${to.slice(2)}</span>${esc(title)}</p><p class="fp-era-note">${esc(note)}</p>
+        <ol>${D.timeline.filter(([y]) => y >= from && y <= to).map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
+      </section>`).join('')}</div>
+    </section>
+    <section class="wrap fp-block">
+      ${sectionHead('The impact', '#/impact', 'Read the explainer')}
+      <div class="fp-impact">
+        <div><p class="fp-sub">How the press sees it</p>${toneBar()}<p class="fp-note">${stories.length} stories from ${Object.keys(D.outlets).length} publications, 2040–2045.</p></div>
+        <div><p class="fp-sub gain">Gains</p><ul>${gains.map(g => `<li><b>${esc(g.label)}.</b> ${esc(g.text)}</li>`).join('')}</ul></div>
+        <div><p class="fp-sub harm">Harms</p><ul>${harms.map(h => `<li><b>${esc(h.label)}.</b> ${esc(h.text)}</li>`).join('')}</ul></div>
+      </div>
+    </section>
+    <section class="wrap fp-block">
+      ${sectionHead('Critiques', '#/critiques', 'All critiques')}
+      <div class="fp-critiques">${CRITIQUES.slice(0, 3).map(id => card(byId[id], 'side')).join('')}</div>
+    </section>
+    <section class="wrap fp-block">
+      ${sectionHead('Coverline Conversations', '#/interviews', 'All interviews')}
+      <div class="fp-ivs">${['arjun', 'alice', 'esther', 'sarah'].map(id => interviewCard(D.interviews.find(i => i.id === id))).join('')}</div>
+    </section>
+    <section class="wrap fp-block">
+      ${sectionHead('Art & culture', '#/art', 'The artists')}
+      <div class="fp-arts">${ART.slice(0, 2).map(id => artCard(byId[id])).join('')}</div>
+    </section>
+    ${perspectiveIndex('Perspectives')}`;
   return 'Coverline';
+}
+function renderCollection(kind) {
+  const c = kind === 'art'
+    ? {kicker: 'Art & culture', title: 'Artists who made Synthetic Learning their medium', dek: 'A performance that removed an artist’s skills, an orchestra of first-time players and a march of people who refused. Each tested a limit of the technology in public.', ids: ART}
+    : {kicker: 'Critiques', title: 'The arguments against, and what is still unknown', dek: 'Philosophers, clinicians and critics question what Synthetic Learning does to the people who use it, and who decides what can be learned.', ids: CRITIQUES};
+  view.innerHTML = `<section class="wrap-narrow iv-head"><p class="kicker">${esc(c.kicker)}</p><h1>${esc(c.title)}</h1><p class="topic-dek">${esc(c.dek)}</p></section>
+    <section class="wrap-narrow"><ol class="list">${c.ids.map(id => card(byId[id])).join('')}</ol>
+    ${kind === 'critiques' ? '<p class="fp-note"><a class="more" href="#/impact/mirror">What is known, disputed and Cognova’s position on each →</a></p>' : ''}</section>`;
+  return c.kicker;
 }
 
 function renderArchive() {
@@ -263,12 +324,16 @@ function renderStory(id) {
   return s.headline;
 }
 
+// The supporting headlines stay folded away so each gain or harm reads on its own.
 function storyLinks(key) {
-  return stories.filter(s => s.impacts.includes(key)).map(s => `<a href="#/story/${s.id}">${outlet(s.outlet)} ${esc(s.headline)}</a>`).join('');
+  const items = stories.filter(s => s.impacts.includes(key));
+  const outlets = [...new Set(items.map(s => s.outlet))];
+  return `<details class="reported"><summary><span class="reported-count">Reported in ${items.length} ${items.length === 1 ? 'story' : 'stories'}</span><span class="reported-outlets">${outlets.map(o => outlet(o)).join('')}</span></summary>
+    ${items.map(s => `<a href="#/story/${s.id}">${outlet(s.outlet)} ${esc(s.headline)}</a>`).join('')}</details>`;
 }
 function renderImpact() {
   const block = kind => Object.entries(D.impacts).filter(([, v]) => v.kind === kind).map(([k, v]) => `
-    <article class="sheet-item" id="i-${k}"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p><div class="reported"><p class="label">Reported in</p>${storyLinks(k)}</div></article>`).join('');
+    <article class="sheet-item" id="i-${k}"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p>${storyLinks(k)}</article>`).join('');
   view.innerHTML = `
   <article class="explainer">
     <header class="wrap-narrow ex-head">
@@ -309,7 +374,7 @@ function renderImpact() {
         <li><b>One at a time.</b> Each new skill needs a new scan, a new infusion and a new day in a Studio.</li>
       </ul>
       <h2>The balance so far</h2>
-      <p>The gains are concrete and immediate: years of study compressed into days, a route between industries for displaced workers, languages learned before a move, and, through the Access Initiative, free skills for adults who could never otherwise have afforded them.</p>
+      <p>The gains are concrete and immediate: years of study compressed into weeks, a route between industries for displaced workers, languages learned before a move, and, through the Access Initiative, free skills for adults who could never otherwise have afforded them.</p>
       <p>The harms are slower and structural. They arrive through the job market rather than the clinic: employers expecting more, a catalogue divided by income, and companies that choose what their staff learn. None of them shows up in a Certified test.</p>
       <p>The open questions are the hardest to weigh, because the evidence to settle them does not yet exist: whether the Mirror experiences anything, what retained tracers do over decades, and who should decide what may be learned. None has slowed adoption. All of them will shape how the technology is regulated.</p>
       <p class="source-note">Based on the ${stories.length} stories in Coverline’s full coverage of Cognova and Synthetic Learning.</p>
@@ -334,10 +399,18 @@ function renderInterviews() {
       </div>
       <div>
         <p class="kicker">${esc(i.role)}</p><h2>${esc(i.headline)}</h2>
-        <dl class="iv-qa">${i.questions.map(([question, answer]) => `<div><dt>${esc(question)}</dt><dd>${esc(answer)}</dd></div>`).join('')}</dl>
+        <dl class="iv-qa">${i.questions.map(([question, answer, at]) => `<div${at ? ' class="has-cue"' : ''}><dt>${esc(question)}${at ? ` <button type="button" class="iv-cue" data-at="${esc(at)}" aria-label="Play this answer from ${esc(at)}">▶ ${esc(at)}</button>` : ''}</dt><dd>${esc(answer)}</dd></div>`).join('')}</dl>
       </div>
     </article>`).join('')}
   </section>`;
+  // Optional excerpt cues: a third value on a question ('1:23') seeks the interview to that answer.
+  view.querySelectorAll('.iv-cue').forEach(b => b.addEventListener('click', () => {
+    const video = b.closest('.iv').querySelector('video');
+    const [m, sec] = b.dataset.at.includes(':') ? b.dataset.at.split(':').map(Number) : [0, Number(b.dataset.at)];
+    video.currentTime = m * 60 + sec;
+    video.play().catch(() => {});
+    video.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }));
   return 'Coverline Conversations';
 }
 
@@ -368,6 +441,7 @@ function route() {
   else if (page === 'perspectives') title = renderPerspectives(parts[1]);
   else if (page === 'interviews') title = renderInterviews();
   else if (page === 'timeline') title = renderTimeline();
+  else if (page === 'critiques' || page === 'art') title = renderCollection(page);
   else title = renderFeed();
   document.querySelectorAll('[data-sector]').forEach(a => {
     if (page === 'perspectives' && a.dataset.sector === parts[1]) a.setAttribute('aria-current', 'page');

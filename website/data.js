@@ -17,7 +17,7 @@ window.COVERLINE = {
   sections: ['Business', 'Science & Health', 'Society', 'Culture', 'Technology', 'Policy', 'Opinion'],
 
   impacts: {
-    time:       {label: 'Time',                 kind: 'gain', text: 'Abilities that took years to acquire can be acquired in days.'},
+    time:       {label: 'Time',                 kind: 'gain', text: 'Abilities that took years to acquire can be acquired in weeks.'},
     mobility:   {label: 'Mobility',             kind: 'gain', text: 'Workers displaced in one industry can move into another.'},
     language:   {label: 'Language',             kind: 'gain', text: 'Barriers between speakers of different languages are lowered.'},
     access:     {label: 'Access',               kind: 'gain', text: 'Education no longer depends on living near a school or affording years without income.'},
@@ -223,12 +223,12 @@ window.COVERLINE = {
     {
       id: 'career-changers', outlet: 'common', section: 'Society', tone: 'positive', date: '2045-05-28', author: 'Joel Tan',
       headline: 'After the plant closed: the career changers using Synthetic Learning to start again',
-      dek: 'Workers displaced from one industry are gaining skills for another in days. The price is still the hard part.',
+      dek: 'Workers displaced from one industry are gaining skills for another in weeks. The price is still the hard part.',
       impacts: ['time', 'mobility', 'twotier'],
       body: [
         'When the assembly plant closed, the people who worked there faced the usual choice: move, retrain, or wait. Retraining used to mean years of study without an income. For some of them, it now means a day in a Cognova Studio.',
         'Career changers, working adults who buy SkillPacks to enter a new field without years of retraining, are among Cognova’s core customers. Former line workers here have taken Data Analysis and Supply Chain Planning packs. Others have moved into electronics or cybersecurity.',
-        'The benefit is time. Abilities that took years to acquire can be acquired in days, and a worker displaced in one industry can move into another before their savings run out.',
+        'The benefit is time. Abilities that took years to acquire can be acquired in weeks, and a worker displaced in one industry can move into another before their savings run out.',
         '> Nobody here could afford three years at college. A week was possible.|A former line worker, now a data analyst',
         'The cost is real. Packs are sold at one price for the whole process, and the Access Initiative’s free Foundation Catalog does not include professional skills. Some workers paid with severance. Others were sponsored by a new employer, on condition that they stay.',
         'And a certificate is not a career. Employers say new arrivals still need time to build the judgment that only comes from doing the work. Cognova says the same: a SkillPack transfers what it specifies, and experience does not come with it.'
@@ -236,13 +236,13 @@ window.COVERLINE = {
     },
     {
       id: 'enterprise-onboarding', outlet: 'ledger', section: 'Business', tone: 'positive', date: '2045-05-14', author: 'Daniel Okoro', interview: 'esther',
-      headline: 'Employers turn to Cognova Enterprise to teach new hires skills in days',
+      headline: 'Employers turn to Cognova Enterprise to teach new hires skills in weeks',
       dek: 'Companies are buying custom SkillPacks to bring new hires up to speed, and to retrain the people they already employ.',
       impacts: ['time', 'mobility', 'employer'],
       body: [
         'For most of the history of work, onboarding meant months of shadowing, manuals and mistakes. A growing number of employers now compress much of it into one day in a clinic and a few nights of sleep.',
         'Cognova Enterprise, launched in 2043, sells onboarding and workforce training contracts, including custom company SkillPacks built around an employer’s own systems and procedures. New hires spend a day in a Cognova Studio and take a Certified test once the changes have settled.',
-        'Human-resources leaders describe the appeal in terms of time. A skill that once took a new analyst most of a year can be in place within days, which frees the probation period for what a SkillPack cannot transfer: judgment, relationships and the experience of doing the job.',
+        'Human-resources leaders describe the appeal in terms of time. A skill that once took a new analyst most of a year can be in place within weeks, which frees the probation period for what a SkillPack cannot transfer: judgment, relationships and the experience of doing the job.',
         '> We stopped measuring onboarding in quarters.|An HR director at a software company',
         'That last point matters. Cognova itself says a SkillPack transfers only what it specifies, and that judgment built over years of practice does not come with it. Several employers said they now pair Synthetic Learning with longer mentoring, not shorter.',
         'Retraining is the other half of the market. Companies moving into new lines of business are offering existing staff SkillPacks rather than hiring from outside, a shift economists say could help displaced workers move between industries.',
@@ -286,7 +286,7 @@ window.COVERLINE = {
       impacts: ['credential', 'employer', 'twotier'],
       body: [
         'Two years ago, a Cognova certificate on a CV was a curiosity. Today, recruiters say, it is often an expectation.',
-        'Economists call it credential inflation: when a skill can be bought in days, employers begin to expect more of them. Listings that once asked for one language now ask for two. Entry-level roles ask for certified skills that used to mark a senior hire.',
+        'Economists call it credential inflation: when a skill can be bought in weeks, employers begin to expect more of them. Listings that once asked for one language now ask for two. Entry-level roles ask for certified skills that used to mark a senior hire.',
         '> If everyone can buy the skill, the skill stops being the advantage. The certificate becomes the entry ticket.|A recruiter in Rotterdam',
         'The cost falls unevenly. A SkillPack is sold at one price covering the full process, and professional packs are beyond many workers’ means. Those who rely on the Access Initiative can choose only from the Foundation Catalog of literacy, numeracy, digital and vocational skills.',
         'Employer power is the related worry. As Cognova Enterprise contracts spread, workers describe being offered packs chosen by their employer, with an unspoken assumption that they will accept. Labour lawyers say employment law has little to say about a form of training that changes the brain.',
@@ -425,6 +425,8 @@ window.COVERLINE = {
     }
   ],
 
+  // Each question may take a third value, the time its answer starts in the video ('1:23'),
+  // which adds a play button that jumps to that excerpt.
   interviews: [
     {id: 'sarah', recorded: '2045-06-08',  file: 'college_student.mp4', role: 'Student',  name: 'Sarah', title: 'Senior, Computer Science',
      headline: 'A student on Synthetic Learning', questions: [

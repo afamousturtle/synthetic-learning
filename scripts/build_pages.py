@@ -13,7 +13,8 @@ def build(destination):
         'college_student.mp4', 'Cognova_CEO.mp4', 'HR_director.mp4', 'Alice_Song.mp4'
     )]
     for folder in ('editorial', 'readers'):
-        assets.extend(sorted((source / 'media' / folder).glob('*.webp')))
+        for pattern in ('*.webp', '*.jpg'):
+            assets.extend(sorted((source / 'media' / folder).glob(pattern)))
     assets.extend(videos)
     for asset in assets:
         if not asset.is_file():
