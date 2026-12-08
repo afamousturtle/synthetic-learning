@@ -399,16 +399,34 @@ function renderInterviews() {
       </div>
       <div>
         <p class="kicker">${esc(i.role)}</p><h2>${esc(i.headline)}</h2>
-        <dl class="iv-qa">${i.questions.map(([question, answer, at]) => `<div${at ? ' class="has-cue"' : ''}><dt>${esc(question)}${at ? ` <button type="button" class="iv-cue" data-at="${esc(at)}" aria-label="Play this answer from ${esc(at)}">▶ ${esc(at)}</button>` : ''}</dt><dd>${esc(answer)}</dd></div>`).join('')}</dl>
+        <blockquote class="iv-quote">“${esc(i.quote)}”</blockquote>
+        ${i.quoteAt ? `<button type="button" class="iv-cue" data-at="${esc(i.quoteAt)}" data-end="${esc(i.quoteEnd)}" aria-label="Play quote by ${esc(i.name)} from ${esc(i.quoteAt)} to ${esc(i.quoteEnd)}">▶ Play quote · ${esc(i.quoteAt)}–${esc(i.quoteEnd)}</button>` : ''}
+        <dl class="iv-qa">${i.questions.map(([question, answer, at, end]) => `<div${at ? ' class="has-cue"' : ''}><dt>${esc(question)}${at ? ` <button type="button" class="iv-cue" data-at="${esc(at)}" ${end ? `data-end="${esc(end)}"` : ''} aria-label="Play this answer from ${esc(at)}${end ? ` to ${esc(end)}` : ''}">▶ ${esc(at)}${end ? `–${esc(end)}` : ''}</button>` : ''}</dt><dd>${esc(answer)}</dd></div>`).join('')}</dl>
       </div>
     </article>`).join('')}
   </section>`;
-  // Optional excerpt cues: a third value on a question ('1:23') seeks the interview to that answer.
-  view.querySelectorAll('.iv-cue').forEach(b => b.addEventListener('click', () => {
-    const video = b.closest('.iv').querySelector('video');
-    const [m, sec] = b.dataset.at.includes(':') ? b.dataset.at.split(':').map(Number) : [0, Number(b.dataset.at)];
-    video.currentTime = m * 60 + sec;
-    video.play().catch(() => {});
+  const seconds = time => time.split(':').reduce((total, value) => total * 60 + Number(value), 0);
+  view.querySelectorAll('.iv video').forEach(video => {
+    video.addEventListener('timeupdate', () => {
+      if (video.dataset.excerptEnd && video.currentTime >= Number(video.dataset.excerptEnd)) {
+        video.pause();
+        delete video.dataset.excerptEnd;
+      }
+    });
+  });
+  view.querySelectorAll('.iv-cue').forEach(button => button.addEventListener('click', () => {
+    const video = button.closest('.iv').querySelector('video');
+    if (button.dataset.end) video.dataset.excerptEnd = seconds(button.dataset.end);
+    else delete video.dataset.excerptEnd;
+    const playQuote = () => {
+      video.currentTime = seconds(button.dataset.at);
+      video.play().catch(() => {});
+    };
+    if (video.readyState >= 1) playQuote();
+    else {
+      video.addEventListener('loadedmetadata', playQuote, {once: true});
+      video.load();
+    }
     video.scrollIntoView({behavior: 'smooth', block: 'center'});
   }));
   return 'Coverline Conversations';

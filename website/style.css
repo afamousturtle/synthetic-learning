@@ -437,3 +437,19 @@ blockquote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;f
 @media(max-width:900px){.fp-timeline{grid-template-columns:1fr;gap:28px}.fp-impact,.fp-critiques,.fp-arts{grid-template-columns:1fr}.fp-ivs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .iv-cue{margin-left:8px;padding:2px 8px;border:1px solid var(--red);border-radius:999px;background:none;color:var(--red);font:600 11px/1.4 inherit;letter-spacing:.02em;cursor:pointer;vertical-align:2px}
 .iv-cue:hover,.iv-cue:focus-visible{background:var(--red);color:#fff}
+
+.iv-quote {
+  margin: 16px 0 10px;
+  padding: 0;
+  border: 0;
+  max-width: 38ch;
+  font: 500 clamp(19px, 1.8vw, 23px)/1.35 var(--serif);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.iv-quote + .iv-cue {
+  margin-left: 0;
+  padding: 4px 10px;
+  font: 600 12px/1.4 var(--sans);
+  vertical-align: baseline;
+}
